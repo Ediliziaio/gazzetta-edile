@@ -47,8 +47,8 @@ export default async function AutorePage({
 
   const personSchema = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": absoluteUrl(`/autori/${author.id}#person`),
+    "@type": author.id === "redazione" ? "Organization" : "Person",
+    "@id": absoluteUrl(author.id === "redazione" ? "/#organization" : `/autori/${author.id}#person`),
     name: author.name,
     jobTitle: author.role,
     description: author.bio,

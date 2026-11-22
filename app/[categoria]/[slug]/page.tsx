@@ -95,7 +95,12 @@ export default async function ArticlePage({
     datePublished: a.publishedAt,
     dateModified: a.updatedAt,
     inLanguage: "it-IT",
-    author: {
+    author: author.id === "redazione" ? {
+      "@type": "Organization",
+      "@id": absoluteUrl("/#organization"),
+      name: author.name,
+      url: absoluteUrl("/redazione"),
+    } : {
       "@type": "Person",
       "@id": absoluteUrl(`/autori/${author.id}#person`),
       name: author.name,
@@ -160,6 +165,7 @@ export default async function ArticlePage({
             />
           </div>
 
+          {a.cover.caption && <p className="mt-2 text-xs text-muted">{a.cover.caption}</p>}
           <AnswerBox text={a.abstract} />
           <Toc items={toc} />
           <ArticleBody blocks={a.body} />

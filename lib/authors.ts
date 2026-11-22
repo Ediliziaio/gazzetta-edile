@@ -12,8 +12,8 @@ export const AUTHORS: Record<string, Author> = {
   redazione: {
     id: "redazione",
     name: "Redazione Gazzetta Edile",
-    role: "Redazione tecnica",
-    bio: "La redazione di Gazzetta Edile riunisce giornalisti e tecnici del settore edile: geometri, ingegneri e periti che verificano dati, costi e normative prima della pubblicazione.",
+    role: "Redazione",
+    bio: "Redazione di Gazzetta Edile. Pubblica guide su costruzioni, ristrutturazioni e materiali, con fonti e riferimenti indicati nei contenuti.",
     sameAs: [],
   },
   "marco-ferri": {

@@ -34,7 +34,7 @@ export interface Article {
   author: string; // author id
   publishedAt: string; // ISO date
   updatedAt: string; // ISO date
-  cover: { src: string; alt: string };
+  cover: { src: string; alt: string; caption?: string };
   faq: Faq[];
   related: string[]; // slugs
   pillar: boolean;

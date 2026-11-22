@@ -1,3 +1,4 @@
+import condono2027 from "./condono-edilizio-2027-condominio-parti-comuni-documenti";
 import nuovaGuida from "./battiscopa-pavimento-raccordi-scelta";
 import { editorialNative } from "./editorial-native";
 import type { Article } from "@/lib/content";
@@ -44,6 +45,7 @@ import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 
 // Registro di tutti gli articoli. Aggiungere qui ogni nuovo articolo.
 export const articles: Article[] = [
+  condono2027,
   nuovaGuida,
   ...editorialNative,
   pannelliSolariGuida,
