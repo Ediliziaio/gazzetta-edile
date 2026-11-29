@@ -23,12 +23,20 @@ export default function HomePage() {
       </div>
 
       <div className="container-ge py-8">
-        {/* The homepage shipped without an H1: Google had no heading stating
-            what this site is about, on its most important page. Visually
-            hidden so the existing layout is untouched. */}
-        <h1 className="sr-only">
-          Gazzetta Edile: materiali da costruzione a confronto
-        </h1>
+        <header className="mb-8 max-w-3xl border-l-2 border-bordeaux pl-5">
+          <h1 className="font-serif text-2xl font-semibold leading-tight text-charcoal sm:text-3xl">
+            Materiali da costruzione: scegliere, confrontare, progettare
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-charcoal/80 sm:text-base">
+            Gazzetta Edile raccoglie guide su materiali, isolamento, finiture e tecnologie per il cantiere.
+            Parti dall’impiego previsto, confronta le caratteristiche tecniche e prepara le domande
+            da fare a progettista e fornitore: un prodotto va valutato nel progetto in cui sarà utilizzato.
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-charcoal/80">
+            Nelle rubriche trovi criteri di scelta e controlli pratici. Per una fornitura concreta,
+            collega sempre il confronto alla scheda tecnica della configurazione proposta.
+          </p>
+        </header>
 
         {/* Apertura */}
         {hero && (
@@ -77,7 +85,7 @@ export default function HomePage() {
           {/* Sidebar */}
           <aside className="space-y-9">
             <div className="border border-line bg-paper">
-              <h2 className="section-flag border-b border-line px-5 py-4 text-[1.25rem]">Più letti</h2>
+              <h2 className="section-flag border-b border-line px-5 py-4 text-[1.25rem]">Da leggere</h2>
               <ol className="px-5 pb-2">
                 {mostRead.map((a, i) => (
                   <li key={a.slug} className="flex gap-4 border-b border-line py-4 last:border-0">

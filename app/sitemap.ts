@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${p}`,
     // Fixed institutional pages have no declared review date: omit lastmod
     // rather than presenting every deploy as an editorial update.
-    lastModified: p === "" || p === "/mappa" ? latestArticle : undefined,
+    lastModified: p === "" ? newest(["2026-11-29", ...(latestArticle ? [latestArticle.toISOString()] : [])]) : p === "/mappa" ? latestArticle : undefined,
     changeFrequency: "weekly" as const,
     priority: p === "" ? 1 : 0.5,
   }));
