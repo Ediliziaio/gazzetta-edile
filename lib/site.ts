@@ -3,9 +3,9 @@
 export const SITE = {
   name: "Gazzetta Edile",
   legalName: "Domus Group S.r.l.",
-  tagline: "Materiali da costruzione a confronto",
+  tagline: "Impianti della casa",
   description:
-    "Materiali da costruzione a confronto: isolanti, laterizi, calcestruzzo, legno e serramenti valutati su prestazioni, durabilità, sostenibilità e prezzi.",
+    "Pompe di calore, caldaie, climatizzatori e riscaldamento: come funzionano, quanto costano, come sceglierli e mantenerli. Per privati, installatori e tecnici.",
   locale: "it_IT",
   lang: "it",
   // Dominio di produzione (override via env per i preview).

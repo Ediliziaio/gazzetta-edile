@@ -41,7 +41,7 @@ export default function OpengraphImage() {
               fontWeight: 700,
             }}
           >
-            Testata verticale sull&apos;edilizia
+            Impianti della casa
           </div>
           <div style={{ display: "flex", alignItems: "baseline", marginTop: 18 }}>
             <div style={{ fontSize: 128, fontWeight: 700, color: "#171512", letterSpacing: -2 }}>

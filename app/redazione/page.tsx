@@ -5,7 +5,7 @@ import { AUTHORS } from "@/lib/authors";
 
 export const metadata: Metadata = {
   title: "Redazione",
-  description: "Gli autori e i tecnici che scrivono e verificano i contenuti di Gazzetta Edile.",
+  description: "Chi scrive i contenuti di Gazzetta Edile, la testata sugli impianti della casa: pompe di calore, caldaie, climatizzazione e riscaldamento.",
   alternates: { canonical: "/redazione" },
 };
 

@@ -41,7 +41,7 @@ export function Header() {
             {oggi}
           </span>
           <span className="font-serif text-[0.8rem] italic text-white/70">
-            La testata verticale dell&apos;edilizia italiana
+            Pompe di calore, caldaie, climatizzazione, riscaldamento
           </span>
           <div className="flex items-center gap-4">
             <Link href="/cerca" className="flex items-center gap-1.5 text-white/60 transition-colors hover:text-white">

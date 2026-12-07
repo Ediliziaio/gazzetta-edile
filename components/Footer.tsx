@@ -28,8 +28,8 @@ export function Footer() {
               className="h-12 w-auto brightness-0 invert"
             />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">
-              {SITE.tagline}. Guide autorevoli, dati e risposte pratiche su ristrutturazioni,
-              serramenti, efficienza energetica, materiali, impianti, incentivi e normative.
+              {SITE.tagline}. Guide pratiche su pompe di calore, caldaie, climatizzazione e
+              riscaldamento: costi, scelta, manutenzione e incentivi.
             </p>
           </div>
 
@@ -62,7 +62,7 @@ export function Footer() {
 
         <div className="border-t border-white/10">
           <div className="container-ge flex flex-col gap-1 py-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
-            <span>© 2026 {SITE.name}. Testata verticale sull&apos;edilizia.</span>
+            <span>© 2026 {SITE.name}. Testata sugli impianti della casa.</span>
             <span className="flex flex-wrap items-center gap-3">
               <CookiePreferencesLink className="text-white/40 underline underline-offset-2 transition-colors hover:text-white/70" />
               <span>Contenuti a scopo informativo. Verifica sempre normative e incentivi vigenti.</span>

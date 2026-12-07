@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Chi siamo",
-  description: `${SITE.name} è la testata verticale sull'edilizia: guide autorevoli, dati e risposte pratiche per imprese, professionisti e privati.`,
+  description: `${SITE.name} è la testata sugli impianti della casa: pompe di calore, caldaie, climatizzazione e riscaldamento, per privati, installatori e tecnici.`,
   alternates: { canonical: "/chi-siamo" },
 };
 
@@ -13,25 +13,25 @@ export default function ChiSiamo() {
     <PageShell
       title="Chi siamo"
       path="/chi-siamo"
-      intro="Gazzetta Edile è la testata giornalistica online dedicata al mondo delle costruzioni."
+      intro="Gazzetta Edile è la testata online sugli impianti della casa: pompe di calore, caldaie, climatizzazione e riscaldamento."
     >
       <p>
-        Raccontiamo l&apos;edilizia italiana con un approccio giornalistico e tecnico insieme:
-        ristrutturazioni, serramenti, efficienza energetica, materiali, impianti, incentivi,
-        tecnologie e normative. Ogni contenuto nasce per rispondere a una domanda concreta di chi
-        costruisce, ristruttura o progetta.
+        Ci occupiamo degli impianti che scaldano, raffrescano e producono acqua calda in casa:
+        pompe di calore, caldaie a condensazione e ibride, climatizzatori, radiatori, pavimenti
+        radianti, scaldacqua e sistemi di regolazione. Ogni articolo parte da una domanda concreta
+        di chi deve scegliere, sostituire o mantenere un impianto.
       </p>
-      <h2 id="missione">La nostra missione</h2>
-      <p>
-        Rendere accessibili informazioni spesso disperse tra norme, bandi e schede tecniche.
-        Traduciamo la complessità del settore in guide chiare, verificate e aggiornate, utili sia
-        alle imprese edili sia ai privati che affrontano un intervento.
-      </p>
+      <h2 id="per-chi">Per chi scriviamo</h2>
+      <ul>
+        <li>Privati che devono cambiare la caldaia, installare una pompa di calore o un climatizzatore.</li>
+        <li>Installatori e manutentori che seguono le novità su apparecchi, norme e incentivi.</li>
+        <li>Tecnici che progettano o verificano un impianto termico.</li>
+      </ul>
       <h2 id="metodo">Il nostro metodo</h2>
       <ul>
-        <li>Dati e costi verificati, con riferimento a fonti e normativa vigente.</li>
-        <li>Testi redatti o revisionati da tecnici del settore (geometri, ingegneri, periti).</li>
-        <li>Aggiornamento continuo quando cambiano incentivi, aliquote o regole.</li>
+        <li>Costi e dati con l’indicazione della fonte e della normativa a cui si riferiscono.</li>
+        <li>Spiegazioni sul funzionamento, sui consumi e sulla manutenzione, non solo sui prezzi.</li>
+        <li>Aggiornamento degli articoli quando cambiano incentivi, aliquote o regole.</li>
       </ul>
       <p>
         I contenuti hanno finalità informativa: prima di ogni intervento consigliamo sempre di

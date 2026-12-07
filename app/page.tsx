@@ -25,16 +25,17 @@ export default function HomePage() {
       <div className="container-ge py-8">
         <header className="mb-8 max-w-3xl border-l-2 border-bordeaux pl-5">
           <h1 className="font-serif text-2xl font-semibold leading-tight text-charcoal sm:text-3xl">
-            Materiali da costruzione: scegliere, confrontare, progettare
+            Impianti della casa: pompe di calore, caldaie, climatizzazione
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-charcoal/80 sm:text-base">
-            Gazzetta Edile raccoglie guide su materiali, isolamento, finiture e tecnologie per il cantiere.
-            Parti dall’impiego previsto, confronta le caratteristiche tecniche e prepara le domande
-            da fare a progettista e fornitore: un prodotto va valutato nel progetto in cui sarà utilizzato.
+            Gazzetta Edile si occupa degli impianti che scaldano, raffrescano e danno acqua calda alla casa:
+            pompe di calore, caldaie, climatizzatori, radiatori e pavimenti radianti. Spieghiamo come
+            funzionano, quanto costano, quali incentivi si possono usare e cosa chiedere all’installatore.
           </p>
           <p className="mt-2 text-sm leading-relaxed text-charcoal/80">
-            Nelle rubriche trovi criteri di scelta e controlli pratici. Per una fornitura concreta,
-            collega sempre il confronto alla scheda tecnica della configurazione proposta.
+            Scriviamo per chi deve scegliere o sostituire un impianto, per gli installatori e per i tecnici
+            che lo progettano. Per un intervento concreto, confronta sempre il preventivo con la scheda
+            tecnica dell’apparecchio proposto.
           </p>
         </header>
 
