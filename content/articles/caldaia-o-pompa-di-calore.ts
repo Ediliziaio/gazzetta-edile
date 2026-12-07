@@ -18,7 +18,7 @@ export const caldaiaVsPompaCalore: Article = {
   ],
   author: "redazione",
   publishedAt: "2026-07-25",
-  updatedAt: "2026-07-25",
+  updatedAt: "2026-12-07",
   cover: {
     src: "/covers/caldaia-o-pompa-di-calore.png",
     alt: "Caldaia a condensazione e unità pompa di calore a confronto",
@@ -45,7 +45,7 @@ export const caldaiaVsPompaCalore: Article = {
     },
     {
       q: "Il sistema ibrido caldaia più pompa di calore ha senso?",
-      a: "Spesso sì. Il sistema ibrido combina pompa di calore e caldaia a condensazione e sceglie automaticamente la fonte più conveniente in base a temperatura esterna e costo dell'energia. E una soluzione di transizione utile in case non ancora perfettamente isolate.",
+      a: "Spesso sì. Il sistema ibrido combina pompa di calore e caldaia a condensazione e sceglie automaticamente la fonte più conveniente in base a temperatura esterna e costo dell'energia. È una soluzione di transizione utile in case non ancora perfettamente isolate.",
     },
   ],
   body: [
@@ -164,7 +164,7 @@ export const caldaiaVsPompaCalore: Article = {
     },
     {
       type: "p",
-      text: "Sul piano economico, ricorda che entrambi gli interventi possono rientrare tra i lavori agevolabili dalle **detrazioni fiscali** per l'efficientamento energetico, con aliquote e requisiti che cambiano nel tempo: verifica sempre la normativa vigente prima di pianificare la spesa. La regola di fondo resta semplice: **caldaia o pompa di calore** non ha una risposta universale, ma la pompa di calore diventa tanto più conveniente quanto più la casa è isolata, elettrificata e alimentata da energia autoprodotta.",
+      text: "Sul piano economico c'è una differenza che pesa: dal 1° gennaio 2025 la **caldaia alimentata solo a gas** non si detrae più, né con l'Ecobonus né con il bonus ristrutturazioni. Pompa di calore e sistema ibrido invece sì, con le detrazioni del 2026 (50% sull'abitazione principale, 36% sulle altre case: vedi [Ecobonus 2026 sugli impianti](/incentivi-e-bonus/ecobonus-2026-come-funziona)) oppure con il [Conto Termico 3.0](/incentivi-e-bonus/conto-termico-2026), che arriva fino al 65% e paga in un'unica rata sotto i 15.000 €. La regola di fondo resta semplice: **caldaia o pompa di calore** non ha una risposta universale, ma la pompa di calore diventa tanto più conveniente quanto più la casa è isolata, elettrificata e alimentata da energia autoprodotta.",
     },
   ],
 };

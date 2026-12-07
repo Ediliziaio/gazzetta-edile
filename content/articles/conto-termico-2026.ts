@@ -3,33 +3,34 @@ import type { Article } from "@/lib/content";
 export const contoTermico2026: Article = {
   slug: "conto-termico-2026",
   category: "incentivi-e-bonus",
-  title: "Conto Termico 2026: cos'è e come richiederlo",
-  metaTitle: "Conto Termico 2026: come funziona | Gazzetta Edile",
+  title: "Conto Termico 3.0: quale impianto di casa conviene e quanto rende",
+  metaTitle: "Conto Termico 3.0 per pompe di calore e impianti | Gazzetta Edile",
   metaDescription:
-    "Cos'è il Conto Termico 2026, quali interventi incentiva il GSE e come richiederlo. Differenza con le detrazioni, requisiti, tempi e documenti utili.",
+    "Conto Termico 3.0 per pompa di calore, ibrido, scaldacqua, solare termico e biomassa: fino al 65% della spesa, rata unica fino a 15.000 €.",
   abstract:
-    "Il Conto Termico 2026 è un incentivo gestito dal GSE che rimborsa parte della spesa per interventi di efficienza energetica e impianti a fonti rinnovabili, come pompe di calore e solare termico. A differenza delle detrazioni fiscali, eroga un contributo diretto, spesso in tempi rapidi. Verifica sempre requisiti e importi aggiornati sul sito del GSE.",
-  keywordPrimary: "conto termico 2026",
+    "Il Conto Termico 3.0 (D.M. 7 agosto 2025, in vigore dal 25 dicembre 2025) paga direttamente una parte della spesa per cambiare il generatore di casa: pompa di calore, sistema ibrido, scaldacqua a pompa di calore, solare termico o biomassa. Il contributo arriva fino al 65% della spesa ammissibile, in un'unica rata fino a 15.000 €. Qui guardiamo la scelta dal lato dell'impianto: quale conviene, da cosa dipende l'importo e cosa controllare prima di firmare.",
+  keywordPrimary: "conto termico 3.0 pompa di calore",
   keywordsSecondary: [
-    "incentivo GSE 2026",
-    "conto termico pompe di calore",
+    "conto termico 2026",
+    "conto termico sistema ibrido",
+    "conto termico scaldacqua pompa di calore",
     "conto termico solare termico",
     "come richiedere il conto termico",
   ],
   author: "redazione",
   publishedAt: "2026-07-25",
-  updatedAt: "2026-07-25",
+  updatedAt: "2026-12-07",
   cover: {
     src: "/covers/conto-termico-2026.png",
     alt: "Pratica per incentivo Conto Termico e impianto termico",
   },
   pillar: false,
   schemaType: "Article",
-  related: ["pompe-di-calore-guida", "superbonus-incentivi-2026"],
+  related: ["pompe-di-calore-guida", "caldaia-o-pompa-di-calore", "superbonus-incentivi-2026"],
   faq: [
     {
-      q: "Che cos'è il Conto Termico 2026?",
-      a: "È un meccanismo di incentivazione gestito dal GSE che rimborsa una quota della spesa sostenuta per interventi di efficienza energetica e per la produzione di energia termica da fonti rinnovabili. Non è una detrazione fiscale ma un contributo economico erogato direttamente, entro i massimali previsti dalle regole applicative.",
+      q: "Che cos'è il Conto Termico 3.0?",
+      a: "È la versione del Conto Termico in vigore dal 25 dicembre 2025 (D.M. 7 agosto 2025). Il GSE paga direttamente una parte della spesa per sostituire il generatore di calore con uno più efficiente o a fonte rinnovabile, fino al 65% della spesa ammissibile. Non è una detrazione: è un contributo che arriva sul conto, o come sconto in fattura se lo anticipa l'installatore.",
     },
     {
       q: "Qual è la differenza tra Conto Termico e detrazione fiscale?",
@@ -41,22 +42,22 @@ export const contoTermico2026: Article = {
     },
     {
       q: "Come si richiede l'incentivo al GSE?",
-      a: "La domanda si presenta sul Portaltermico del GSE, in via telematica, di norma dopo la conclusione dei lavori e caricando la documentazione tecnica e di spesa. Per alcuni interventi e soggetti sono previste modalità particolari. Conviene verificare procedura e tempi sul sito del GSE.",
+      a: "Per la casa si usa l'accesso diretto: la domanda va presentata sul portale del GSE entro 90 giorni dalla fine dei lavori, con schede tecniche, fatture e bonifici. Spesso la presenta l'installatore, che può anche applicare il contributo come sconto in fattura. L'impianto va poi mantenuto per tutta la durata dell'incentivo e per 5 anni dopo l'ultima rata.",
     },
     {
       q: "Il Conto Termico conviene rispetto ad altri bonus?",
-      a: "Dipende dall'intervento e dalla capienza fiscale del richiedente. Il Conto Termico è spesso vantaggioso per pompe di calore, solare termico e caldaie a biomassa, grazie all'erogazione diretta. Un tecnico può confrontare le alternative e indicare la soluzione più efficiente nel caso concreto.",
+      a: "Sul cambio del generatore spesso sì: il bonus ristrutturazioni dà il 50% sull'abitazione principale (36% sulle altre) recuperato in dieci anni, mentre il Conto Termico arriva fino al 65% e, sotto i 15.000 €, in un'unica rata. Le due strade non si sommano sullo stesso intervento: va fatto il confronto sul preventivo vero, con il contributo calcolato dal simulatore del GSE.",
     },
   ],
   body: [
     {
       type: "p",
-      text: "Quando si parla di **incentivi per l'edilizia** e di efficienza energetica, l'attenzione va quasi sempre alle detrazioni fiscali. Esiste però uno strumento meno noto ma spesso molto conveniente: il **Conto Termico 2026**. Si tratta di un meccanismo di incentivazione gestito dal GSE, il Gestore dei Servizi Energetici, che premia chi migliora le prestazioni energetiche degli edifici o installa impianti alimentati da fonti rinnovabili. In questa guida vediamo cos'è, quali interventi copre e come richiederlo, con qualche cautela d'obbligo: le regole applicative vengono aggiornate nel tempo, quindi verifica sempre requisiti e importi aggiornati sul sito del GSE prima di avviare i lavori.",
+      text: "Quando si parla di **incentivi per l'edilizia** e di efficienza energetica, l'attenzione va quasi sempre alle detrazioni fiscali. Esiste però uno strumento meno noto ma spesso molto conveniente: il **Conto Termico 3.0**. Si tratta di un meccanismo di incentivazione gestito dal GSE, il Gestore dei Servizi Energetici, che premia chi migliora le prestazioni energetiche degli edifici o installa impianti alimentati da fonti rinnovabili. In questa guida vediamo cos'è, quali interventi copre e come richiederlo, con qualche cautela d'obbligo: le regole applicative vengono aggiornate nel tempo, quindi verifica sempre requisiti e importi aggiornati sul sito del GSE prima di avviare i lavori.",
     },
     {
       type: "h2",
       id: "cos-e",
-      text: "Che cos'è il Conto Termico 2026",
+      text: "Che cos'è il Conto Termico 3.0",
     },
     {
       type: "p",
@@ -115,6 +116,35 @@ export const contoTermico2026: Article = {
     },
     {
       type: "h2",
+      id: "quale-impianto",
+      text: "Quale impianto conviene col Conto Termico 3.0",
+    },
+    {
+      type: "p",
+      text: "Per un privato, in casa, il Conto Termico riguarda il **generatore**: si sostituisce quello vecchio con uno dei cinque ammessi. L'importo non è una percentuale fissa del preventivo: il GSE lo ricava da **potenza**, **efficienza stagionale** (lo SCOP, per le pompe di calore) e **zona climatica**, con un tetto al 65% della spesa ammissibile. Due preventivi con lo stesso prezzo possono quindi valere contributi diversi: conta la macchina scelta, non solo quanto costa.",
+    },
+    {
+      type: "table",
+      headers: ["Impianto", "Quando ha senso", "Cosa pesa sul contributo"],
+      rows: [
+        ["Pompa di calore (aria-acqua)", "Casa con radiatori a bassa temperatura o pavimento radiante; si toglie la caldaia", "Potenza e SCOP: una macchina più efficiente prende di più"],
+        ["Sistema ibrido (caldaia + pompa di calore)", "Radiatori che chiedono acqua calda, zone fredde, casa non isolata", "La quota a pompa di calore e la sua efficienza"],
+        ["Scaldacqua a pompa di calore", "Si toglie il boiler elettrico; intervento piccolo e veloce", "Capacità e prestazioni dichiarate: contributo modesto, ma quasi sempre in rata unica"],
+        ["Solare termico", "Acqua calda sanitaria con tetto o falda ben esposti", "Superficie dei collettori e producibilità certificata"],
+        ["Generatore a biomassa", "Case fuori rete gas, con spazio per il combustibile", "Potenza e classe emissiva: servono le 5 stelle"],
+      ],
+    },
+    {
+      type: "p",
+      text: "La scelta tra pompa di calore e sistema ibrido dipende dall'impianto che c'è già, non dall'incentivo: con radiatori vecchi e casa poco isolata la pompa di calore da sola lavora a temperature alte e perde efficienza, e l'ibrido spesso è la scelta più onesta. Abbiamo messo i due casi a confronto, con i consumi, in [caldaia o pompa di calore](/efficienza-energetica/caldaia-o-pompa-di-calore).",
+    },
+    {
+      type: "callout",
+      title: "Prima di firmare: tre cose da farsi scrivere sul preventivo",
+      text: "Il modello esatto della macchina (non «pompa di calore 8 kW»), lo SCOP dichiarato nella zona climatica della casa e il contributo stimato con il simulatore del GSE. Se l'installatore applica lo sconto in fattura, deve risultare chiaro chi presenta la domanda e cosa succede se il GSE riconosce un importo più basso.",
+    },
+    {
+      type: "h2",
       id: "come-richiederlo",
       text: "Come si richiede il Conto Termico",
     },
@@ -129,13 +159,13 @@ export const contoTermico2026: Article = {
         "Fai valutare da un tecnico il dimensionamento dell'impianto e la stima del contributo spettante.",
         "Realizza i lavori con imprese qualificate e conserva schede tecniche e certificazioni dei componenti.",
         "Effettua i pagamenti con strumenti tracciabili e raccogli fatture e ricevute.",
-        "Registrati sul portale del GSE e presenta la domanda entro i termini previsti dopo la fine dei lavori.",
+        "Registrati sul portale del GSE e presenta la domanda entro 90 giorni dalla fine dei lavori (o delegala all'installatore).",
         "Carica la documentazione richiesta e attendi la verifica e l'erogazione del contributo.",
       ],
     },
     {
       type: "p",
-      text: "I **tempi di erogazione** variano in base all'importo: sotto una certa soglia il contributo può essere versato in un'unica soluzione, mentre per importi maggiori viene suddiviso in più rate annuali. Anche qui, i valori esatti delle soglie vanno verificati sulle disposizioni vigenti pubblicate dal GSE.",
+      text: "I **tempi di erogazione** dipendono dall'importo: fino a **15.000 €** il contributo arriva in un'unica soluzione; oltre, in **2 rate annuali** per i generatori fino a 35 kW (il caso di quasi tutte le case) e in 5 rate per quelli più grandi. La domanda va presentata entro **90 giorni** dalla fine dei lavori: è la scadenza che fa saltare più pratiche.",
     },
     {
       type: "h2",
@@ -144,13 +174,13 @@ export const contoTermico2026: Article = {
     },
     {
       type: "p",
-      text: "Molte pratiche vengono respinte o ridotte per motivi formali, non per l'intervento in sé. Ecco gli aspetti a cui prestare più attenzione quando si punta al **Conto Termico 2026**.",
+      text: "Molte pratiche vengono respinte o ridotte per motivi formali, non per l'intervento in sé. Ecco gli aspetti a cui prestare più attenzione quando si punta al **Conto Termico 3.0**.",
     },
     {
       type: "ul",
       items: [
         "**Documentazione incompleta**: schede tecniche, certificazioni dei componenti e prove di spesa vanno raccolte fin dall'inizio.",
-        "**Termini non rispettati**: la domanda va presentata entro le scadenze indicate dal GSE dopo la conclusione dei lavori.",
+        "**Termini non rispettati**: la domanda va presentata entro 90 giorni dalla fine dei lavori; dopo, il contributo è perso.",
         "**Requisiti tecnici disattesi**: rendimenti minimi, classi emissive e potenze devono rispettare le soglie previste.",
         "**Cumulo non consentito**: non si sommano incentivo e detrazione sullo stesso intervento; scegli la via più conveniente.",
         "**Pagamenti non tracciabili**: senza strumenti di pagamento verificabili il contributo può essere negato.",
