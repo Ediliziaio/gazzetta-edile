@@ -29,6 +29,36 @@
       "source": "/speciali-aziende",
       "destination": "/impianti",
       "permanent": true
+    },
+    {
+      "source": "/normative/permessi-edilizi-cila-scia",
+      "destination": "https://www.rassegnaedile.it/normative/cila-scia-permesso-costruire-differenze/",
+      "permanent": true
+    },
+    {
+      "source": "/ristrutturazioni/ristrutturare-cucina-costi",
+      "destination": "https://www.rassegnaedile.it/ristrutturazioni/ristrutturare-cucina-guida/",
+      "permanent": true
+    },
+    {
+      "source": "/efficienza-energetica/pannelli-solari-guida",
+      "destination": "https://www.rassegnaedile.it/efficienza-energetica/pannelli-solari-fotovoltaico-guida-completa/",
+      "permanent": true
+    },
+    {
+      "source": "/normative/permessi-edilizi-cila-scia/",
+      "destination": "https://www.rassegnaedile.it/normative/cila-scia-permesso-costruire-differenze/",
+      "permanent": true
+    },
+    {
+      "source": "/ristrutturazioni/ristrutturare-cucina-costi/",
+      "destination": "https://www.rassegnaedile.it/ristrutturazioni/ristrutturare-cucina-guida/",
+      "permanent": true
+    },
+    {
+      "source": "/efficienza-energetica/pannelli-solari-guida/",
+      "destination": "https://www.rassegnaedile.it/efficienza-energetica/pannelli-solari-fotovoltaico-guida-completa/",
+      "permanent": true
     }
   ]
 }

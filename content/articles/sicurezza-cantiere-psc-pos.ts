@@ -25,7 +25,7 @@ export const sicurezzaCantiere: Article = {
   },
   pillar: false,
   schemaType: "Article",
-  related: ["permessi-edilizi-cila-scia", "ristrutturare-casa-costi-2026"],
+  related: ["ristrutturare-casa-costi-2026"],
   faq: [
     {
       q: "Qual e la differenza tra PSC e POS?",
@@ -103,7 +103,7 @@ export const sicurezzaCantiere: Article = {
     },
     {
       type: "p",
-      text: "Il PSC non e un modello da copiare: deve essere **specifico per quel cantiere**, tenendo conto della sua conformazione, delle fasi di lavoro e delle possibili sovrapposizioni tra squadre diverse. La scelta del titolo edilizio corretto e a monte di tutto: se hai dubbi su quale pratica serva per il tuo intervento, puoi partire dalla nostra guida su [CILA, SCIA e permesso di costruire](/normative/permessi-edilizi-cila-scia).",
+      text: "Il PSC non e un modello da copiare: deve essere **specifico per quel cantiere**, tenendo conto della sua conformazione, delle fasi di lavoro e delle possibili sovrapposizioni tra squadre diverse. La scelta del titolo edilizio corretto e a monte di tutto: se hai dubbi su quale pratica serva per il tuo intervento, puoi partire dalla nostra guida su [CILA, SCIA e permesso di costruire](https://www.rassegnaedile.it/normative/cila-scia-permesso-costruire-differenze/).",
     },
     {
       type: "h2",

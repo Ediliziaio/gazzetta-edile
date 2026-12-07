@@ -24,7 +24,7 @@ export const impiantoFotovoltaicoCosti: Article = {
   },
   pillar: false,
   schemaType: "Article",
-  related: ["pannelli-solari-guida", "cappotto-termico-guida"],
+  related: ["cappotto-termico-guida"],
   faq: [
     {
       q: "Quanto costa un impianto fotovoltaico da 3 kW?",
@@ -46,7 +46,7 @@ export const impiantoFotovoltaicoCosti: Article = {
   body: [
     {
       type: "p",
-      text: "La domanda più frequente di chi valuta il solare è sempre la stessa: **quanto costa un impianto fotovoltaico**? La risposta dipende da pochi fattori chiave — potenza, presenza di accumulo, tipo di moduli e caratteristiche del tetto. In questo articolo trovi i prezzi aggiornati al 2026 e come leggere correttamente un preventivo. Per il quadro completo su funzionamento e incentivi, vedi la nostra [guida ai pannelli solari](/efficienza-energetica/pannelli-solari-guida).",
+      text: "La domanda più frequente di chi valuta il solare è sempre la stessa: **quanto costa un impianto fotovoltaico**? La risposta dipende da pochi fattori chiave — potenza, presenza di accumulo, tipo di moduli e caratteristiche del tetto. In questo articolo trovi i prezzi aggiornati al 2026 e come leggere correttamente un preventivo. Per il quadro completo su funzionamento e incentivi, vedi la nostra [guida ai pannelli solari](https://www.rassegnaedile.it/efficienza-energetica/pannelli-solari-fotovoltaico-guida-completa/).",
     },
     {
       type: "h2",

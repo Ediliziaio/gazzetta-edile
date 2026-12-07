@@ -1727,7 +1727,6 @@ export const editorialNative: Article[] = [
       }
     ],
     "related": [
-      "pannelli-solari-guida",
       "caldaia-o-pompa-di-calore"
     ],
     "pillar": false,
@@ -1863,7 +1862,7 @@ export const editorialNative: Article[] = [
       {
         "type": "ul",
         "items": [
-          "[Pannelli solari: guida completa 2026 (costi, incentivi, come funzionano)](/efficienza-energetica/pannelli-solari-guida)",
+          "[Pannelli solari: guida completa 2026 (costi, incentivi, come funzionano)](https://www.rassegnaedile.it/efficienza-energetica/pannelli-solari-fotovoltaico-guida-completa/)",
           "[Caldaia a condensazione o pompa di calore: quale conviene](/efficienza-energetica/caldaia-o-pompa-di-calore)"
         ]
       }

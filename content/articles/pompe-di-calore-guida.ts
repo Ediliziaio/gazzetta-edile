@@ -25,7 +25,7 @@ export const pompeDiCaloreGuida: Article = {
   },
   pillar: false,
   schemaType: "Article",
-  related: ["pannelli-solari-guida", "cappotto-termico-guida"],
+  related: ["cappotto-termico-guida"],
   faq: [
     {
       q: "Come funziona una pompa di calore?",
@@ -47,7 +47,7 @@ export const pompeDiCaloreGuida: Article = {
   body: [
     {
       type: "p",
-      text: "Le **pompe di calore** sono diventate il cuore della casa efficiente: riscaldano d'inverno, raffrescano d'estate e producono acqua calda sanitaria, il tutto con consumi elettrici contenuti. Sostituiscono la caldaia a gas e, abbinate al [fotovoltaico](/efficienza-energetica/pannelli-solari-guida), permettono di avvicinarsi all'autosufficienza energetica. In questa guida vediamo come funzionano, i tipi disponibili, i costi di acquisto e gestione e in quali casi convengono davvero.",
+      text: "Le **pompe di calore** sono diventate il cuore della casa efficiente: riscaldano d'inverno, raffrescano d'estate e producono acqua calda sanitaria, il tutto con consumi elettrici contenuti. Sostituiscono la caldaia a gas e, abbinate al [fotovoltaico](https://www.rassegnaedile.it/efficienza-energetica/pannelli-solari-fotovoltaico-guida-completa/), permettono di avvicinarsi all'autosufficienza energetica. In questa guida vediamo come funzionano, i tipi disponibili, i costi di acquisto e gestione e in quali casi convengono davvero.",
     },
     {
       type: "h2",

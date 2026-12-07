@@ -24,7 +24,7 @@ export const cappottoTermicoGuida: Article = {
   },
   pillar: false,
   schemaType: "Article",
-  related: ["pannelli-solari-guida", "impianto-fotovoltaico-costi"],
+  related: ["impianto-fotovoltaico-costi"],
   faq: [
     {
       q: "Quanto costa un cappotto termico al metro quadro?",
@@ -46,7 +46,7 @@ export const cappottoTermicoGuida: Article = {
   body: [
     {
       type: "p",
-      text: "Il **cappotto termico** è uno degli interventi più efficaci per ridurre i consumi energetici di un edificio. Consiste nell'applicare uno strato di materiale isolante alle pareti, riducendo le dispersioni di calore in inverno e l'ingresso del caldo in estate. È spesso il primo passo di una riqualificazione, perché abbatte il fabbisogno prima ancora di intervenire sugli impianti. Abbinato al [fotovoltaico](/efficienza-energetica/pannelli-solari-guida), porta l'edificio verso l'autosufficienza energetica.",
+      text: "Il **cappotto termico** è uno degli interventi più efficaci per ridurre i consumi energetici di un edificio. Consiste nell'applicare uno strato di materiale isolante alle pareti, riducendo le dispersioni di calore in inverno e l'ingresso del caldo in estate. È spesso il primo passo di una riqualificazione, perché abbatte il fabbisogno prima ancora di intervenire sugli impianti. Abbinato al [fotovoltaico](https://www.rassegnaedile.it/efficienza-energetica/pannelli-solari-fotovoltaico-guida-completa/), porta l'edificio verso l'autosufficienza energetica.",
     },
     {
       type: "h2",

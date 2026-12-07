@@ -25,7 +25,7 @@ export const fotovoltaicoAccumulo: Article = {
   },
   pillar: false,
   schemaType: "Article",
-  related: ["pannelli-solari-guida", "impianto-fotovoltaico-costi"],
+  related: ["impianto-fotovoltaico-costi"],
   faq: [
     {
       q: "Quanto costa una batteria di accumulo per il fotovoltaico?",
@@ -51,7 +51,7 @@ export const fotovoltaicoAccumulo: Article = {
   body: [
     {
       type: "p",
-      text: "Il **fotovoltaico con accumulo** è la naturale evoluzione dell'impianto solare domestico: ai pannelli si affianca una **batteria** che immagazzina l'energia prodotta durante il giorno per renderla disponibile la sera e la notte, quando il sole non c'è ma i consumi in casa sono più alti. L'obiettivo non è produrre di più, ma **usare meglio** ciò che si produce, alzando la quota di energia autoconsumata e riducendo il prelievo dalla rete. Se stai valutando l'investimento di base, parti dalla [guida ai pannelli solari](/efficienza-energetica/pannelli-solari-guida) e dai [costi di un impianto fotovoltaico](/efficienza-energetica/impianto-fotovoltaico-costi).",
+      text: "Il **fotovoltaico con accumulo** è la naturale evoluzione dell'impianto solare domestico: ai pannelli si affianca una **batteria** che immagazzina l'energia prodotta durante il giorno per renderla disponibile la sera e la notte, quando il sole non c'è ma i consumi in casa sono più alti. L'obiettivo non è produrre di più, ma **usare meglio** ciò che si produce, alzando la quota di energia autoconsumata e riducendo il prelievo dalla rete. Se stai valutando l'investimento di base, parti dalla [guida ai pannelli solari](https://www.rassegnaedile.it/efficienza-energetica/pannelli-solari-fotovoltaico-guida-completa/) e dai [costi di un impianto fotovoltaico](/efficienza-energetica/impianto-fotovoltaico-costi).",
     },
     {
       type: "h2",

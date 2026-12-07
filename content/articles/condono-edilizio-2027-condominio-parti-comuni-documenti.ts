@@ -43,7 +43,6 @@ const article: Article = {
     }
   ],
   "related": [
-    "permessi-edilizi-cila-scia",
     "ristrutturare-casa-costi-2026"
   ],
   "pillar": false,

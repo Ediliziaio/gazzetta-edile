@@ -25,7 +25,7 @@ export const superbonusIncentivi2026: Article = {
   },
   pillar: false,
   schemaType: "Article",
-  related: ["cappotto-termico-guida", "pannelli-solari-guida"],
+  related: ["cappotto-termico-guida"],
   faq: [
     {
       q: "Il Superbonus esiste ancora nel 2026?",
@@ -118,7 +118,7 @@ export const superbonusIncentivi2026: Article = {
     },
     {
       type: "p",
-      text: "La strategia più efficace è **combinare gli interventi**: un cappotto termico, la sostituzione degli infissi e un impianto fotovoltaico realizzati insieme massimizzano sia il risparmio energetico sia il beneficio fiscale. Affidarsi a un tecnico per la parte documentale riduce il rischio di perdere l'agevolazione per un errore formale. Per approfondire i singoli interventi, consulta le nostre guide su [cappotto termico](/efficienza-energetica/cappotto-termico-guida) e [pannelli solari](/efficienza-energetica/pannelli-solari-guida).",
+      text: "La strategia più efficace è **combinare gli interventi**: un cappotto termico, la sostituzione degli infissi e un impianto fotovoltaico realizzati insieme massimizzano sia il risparmio energetico sia il beneficio fiscale. Affidarsi a un tecnico per la parte documentale riduce il rischio di perdere l'agevolazione per un errore formale. Per approfondire i singoli interventi, consulta le nostre guide su [cappotto termico](/efficienza-energetica/cappotto-termico-guida) e [pannelli solari](https://www.rassegnaedile.it/efficienza-energetica/pannelli-solari-fotovoltaico-guida-completa/).",
     },
   ],
 };

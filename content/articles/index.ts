@@ -3,7 +3,6 @@ import nuovaGuida from "./battiscopa-pavimento-raccordi-scelta";
 import { editorialNative } from "./editorial-native";
 import type { Article } from "@/lib/content";
 // Efficienza energetica
-import { pannelliSolariGuida } from "./pannelli-solari-guida";
 import { impiantoFotovoltaicoCosti } from "./impianto-fotovoltaico-costi";
 import { cappottoTermicoGuida } from "./cappotto-termico-guida";
 import { pompeDiCaloreGuida } from "./pompe-di-calore-guida";
@@ -13,7 +12,6 @@ import { caldaiaVsPompaCalore } from "./caldaia-o-pompa-di-calore";
 // Ristrutturazioni
 import { ristrutturareCasaCosti2026 } from "./ristrutturare-casa-costi-2026";
 import { ristrutturareBagno } from "./ristrutturare-bagno-costi";
-import { ristrutturareCucina } from "./ristrutturare-cucina-costi";
 import { rifareTetto } from "./rifare-il-tetto-costi";
 // Serramenti e infissi
 import { serramentiInfissiComeScegliere } from "./serramenti-infissi-come-scegliere";
@@ -40,7 +38,6 @@ import { miglioriGestionaliEdilizia } from "./migliori-gestionali-edilizia";
 import { bimEdilizia } from "./bim-edilizia-cos-e";
 import { casaDomotica } from "./casa-domotica-guida";
 // Normative
-import { permessiEdiliziCilaScia } from "./permessi-edilizi-cila-scia";
 import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 
 // Registro di tutti gli articoli. Aggiungere qui ogni nuovo articolo.
@@ -48,7 +45,6 @@ export const articles: Article[] = [
   condono2027,
   nuovaGuida,
   ...editorialNative,
-  pannelliSolariGuida,
   impiantoFotovoltaicoCosti,
   cappottoTermicoGuida,
   pompeDiCaloreGuida,
@@ -57,7 +53,6 @@ export const articles: Article[] = [
   caldaiaVsPompaCalore,
   ristrutturareCasaCosti2026,
   ristrutturareBagno,
-  ristrutturareCucina,
   rifareTetto,
   serramentiInfissiComeScegliere,
   finestrePvc,
@@ -78,6 +73,5 @@ export const articles: Article[] = [
   miglioriGestionaliEdilizia,
   bimEdilizia,
   casaDomotica,
-  permessiEdiliziCilaScia,
   sicurezzaCantiere,
 ];
