@@ -59,6 +59,16 @@
       "source": "/efficienza-energetica/pannelli-solari-guida/",
       "destination": "https://www.rassegnaedile.it/efficienza-energetica/pannelli-solari-fotovoltaico-guida-completa/",
       "permanent": true
+    },
+    {
+      "source": "/ristrutturazioni/ristrutturare-bagno-costi",
+      "destination": "https://www.rassegnaedile.it/ristrutturazioni/ristrutturare-bagno-costi-tempi/",
+      "permanent": true
+    },
+    {
+      "source": "/ristrutturazioni/ristrutturare-bagno-costi/",
+      "destination": "https://www.rassegnaedile.it/ristrutturazioni/ristrutturare-bagno-costi-tempi/",
+      "permanent": true
     }
   ]
 }

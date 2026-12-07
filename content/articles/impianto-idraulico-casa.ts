@@ -25,7 +25,7 @@ export const impiantoIdraulico: Article = {
   },
   pillar: false,
   schemaType: "Article",
-  related: ["impianto-elettrico-casa", "ristrutturare-bagno-costi"],
+  related: ["impianto-elettrico-casa"],
   faq: [
     {
       q: "Quanto costa rifare l'impianto idraulico di casa?",
@@ -190,7 +190,7 @@ export const impiantoIdraulico: Article = {
     },
     {
       type: "p",
-      text: "È il momento di intervenire quando le tubazioni sono **vecchie, in ferro zincato o soggette a perdite ricorrenti**. I segnali tipici sono cali di pressione, acqua rugginosa o torbida ai primi prelievi del mattino, macchie di umidità e consumi anomali. Il rifacimento è quasi sempre parte di una [ristrutturazione del bagno](/ristrutturazioni/ristrutturare-bagno-costi) e va coordinato con gli altri lavori, perché richiede tracce nelle pareti e nel massetto. È anche l'occasione giusta per rivedere lo schema, passare al collettore e predisporre nuove utenze.",
+      text: "È il momento di intervenire quando le tubazioni sono **vecchie, in ferro zincato o soggette a perdite ricorrenti**. I segnali tipici sono cali di pressione, acqua rugginosa o torbida ai primi prelievi del mattino, macchie di umidità e consumi anomali. Il rifacimento è quasi sempre parte di una [ristrutturazione del bagno](https://www.rassegnaedile.it/ristrutturazioni/ristrutturare-bagno-costi-tempi/) e va coordinato con gli altri lavori, perché richiede tracce nelle pareti e nel massetto. È anche l'occasione giusta per rivedere lo schema, passare al collettore e predisporre nuove utenze.",
     },
     {
       type: "p",

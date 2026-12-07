@@ -11,7 +11,6 @@ import { classeEnergeticaApe } from "./classe-energetica-ape";
 import { caldaiaVsPompaCalore } from "./caldaia-o-pompa-di-calore";
 // Ristrutturazioni
 import { ristrutturareCasaCosti2026 } from "./ristrutturare-casa-costi-2026";
-import { ristrutturareBagno } from "./ristrutturare-bagno-costi";
 import { rifareTetto } from "./rifare-il-tetto-costi";
 // Serramenti e infissi
 import { serramentiInfissiComeScegliere } from "./serramenti-infissi-come-scegliere";
@@ -52,7 +51,6 @@ export const articles: Article[] = [
   classeEnergeticaApe,
   caldaiaVsPompaCalore,
   ristrutturareCasaCosti2026,
-  ristrutturareBagno,
   rifareTetto,
   serramentiInfissiComeScegliere,
   finestrePvc,
