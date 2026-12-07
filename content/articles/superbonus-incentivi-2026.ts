@@ -16,7 +16,7 @@ export const superbonusIncentivi2026: Article = {
     "bonus ristrutturazioni 2026",
     "detrazioni fiscali edilizia",
   ],
-  author: "chiara-bruno",
+  author: "redazione",
   publishedAt: "2026-07-14",
   updatedAt: "2026-07-23",
   cover: {

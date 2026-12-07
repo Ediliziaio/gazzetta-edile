@@ -16,7 +16,7 @@ export const isolantiTermici: Article = {
     "EPS lana di roccia fibra di legno",
     "isolamento termico casa",
   ],
-  author: "marco-ferri",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

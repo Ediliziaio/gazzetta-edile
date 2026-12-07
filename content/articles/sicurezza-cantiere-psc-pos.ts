@@ -16,7 +16,7 @@ export const sicurezzaCantiere: Article = {
     "coordinatore per la sicurezza",
     "DPI in cantiere",
   ],
-  author: "chiara-bruno",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

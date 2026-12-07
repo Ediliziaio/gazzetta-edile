@@ -16,20 +16,6 @@ export const AUTHORS: Record<string, Author> = {
     bio: "Redazione di Gazzetta Edile. Pubblica guide su costruzioni, ristrutturazioni e materiali, con fonti e riferimenti indicati nei contenuti.",
     sameAs: [],
   },
-  "marco-ferri": {
-    id: "marco-ferri",
-    name: "Marco Ferri",
-    role: "Ingegnere edile · Efficienza energetica",
-    bio: "Ingegnere edile specializzato in riqualificazione energetica e impianti a fonti rinnovabili. Segue per Gazzetta Edile i temi di fotovoltaico, pompe di calore e involucro.",
-    sameAs: [],
-  },
-  "chiara-bruno": {
-    id: "chiara-bruno",
-    name: "Chiara Bruno",
-    role: "Geometra · Ristrutturazioni e bonus",
-    bio: "Geometra con esperienza in pratiche edilizie e detrazioni fiscali. Cura le guide su ristrutturazioni, permessi e incentivi.",
-    sameAs: [],
-  },
   "armando-rossi": {
     id: "armando-rossi",
     name: "Avv. Armando Rossi",

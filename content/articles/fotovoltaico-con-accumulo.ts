@@ -16,7 +16,7 @@ export const fotovoltaicoAccumulo: Article = {
     "autoconsumo fotovoltaico",
     "dimensionamento batteria fotovoltaico",
   ],
-  author: "marco-ferri",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

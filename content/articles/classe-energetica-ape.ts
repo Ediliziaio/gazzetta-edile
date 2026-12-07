@@ -16,7 +16,7 @@ export const classeEnergeticaApe: Article = {
     "classi energetiche A B C",
     "classe energetica edificio come si calcola",
   ],
-  author: "marco-ferri",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

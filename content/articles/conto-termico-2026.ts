@@ -16,7 +16,7 @@ export const contoTermico2026: Article = {
     "conto termico solare termico",
     "come richiedere il conto termico",
   ],
-  author: "chiara-bruno",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

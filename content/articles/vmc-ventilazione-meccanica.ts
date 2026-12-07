@@ -16,7 +16,7 @@ export const vmcVentilazione: Article = {
     "VMC centralizzata o decentralizzata",
     "VMC a doppio flusso",
   ],
-  author: "marco-ferri",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

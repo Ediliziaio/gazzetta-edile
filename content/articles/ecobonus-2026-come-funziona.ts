@@ -16,7 +16,7 @@ export const ecobonus2026: Article = {
     "ecobonus pompa di calore requisiti",
     "come funziona ecobonus efficienza energetica",
   ],
-  author: "chiara-bruno",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

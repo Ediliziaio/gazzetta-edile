@@ -15,7 +15,7 @@ export const impiantoFotovoltaicoCosti: Article = {
     "costo fotovoltaico con accumulo",
     "fotovoltaico chiavi in mano prezzi",
   ],
-  author: "marco-ferri",
+  author: "redazione",
   publishedAt: "2026-07-18",
   updatedAt: "2026-07-22",
   cover: {

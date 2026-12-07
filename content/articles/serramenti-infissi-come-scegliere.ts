@@ -16,7 +16,7 @@ export const serramentiInfissiComeScegliere: Article = {
     "prezzi infissi al mq",
     "detrazione infissi 2026",
   ],
-  author: "chiara-bruno",
+  author: "redazione",
   publishedAt: "2026-07-12",
   updatedAt: "2026-07-20",
   cover: {

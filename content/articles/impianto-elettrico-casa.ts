@@ -16,7 +16,7 @@ export const impiantoElettricoCasa: Article = {
     "rifare impianto elettrico",
     "livelli impianto elettrico",
   ],
-  author: "marco-ferri",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

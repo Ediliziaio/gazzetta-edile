@@ -16,7 +16,7 @@ export const impiantoIdraulico: Article = {
     "costo impianto idraulico",
     "impianto a collettore",
   ],
-  author: "marco-ferri",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

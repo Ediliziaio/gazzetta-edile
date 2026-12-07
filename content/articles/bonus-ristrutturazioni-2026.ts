@@ -16,7 +16,7 @@ export const bonusRistrutturazioni2026: Article = {
     "lavori ammessi bonus ristrutturazioni",
     "requisiti bonus casa 2026",
   ],
-  author: "chiara-bruno",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

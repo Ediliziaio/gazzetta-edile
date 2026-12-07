@@ -16,7 +16,7 @@ export const ristrutturareCasaCosti2026: Article = {
     "ristrutturazione chiavi in mano",
     "permessi ristrutturazione casa",
   ],
-  author: "chiara-bruno",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

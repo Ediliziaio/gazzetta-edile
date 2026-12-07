@@ -16,7 +16,7 @@ export const caldaiaVsPompaCalore: Article = {
     "pompa di calore consumi e costi",
     "sostituire caldaia con pompa di calore",
   ],
-  author: "marco-ferri",
+  author: "redazione",
   publishedAt: "2026-07-25",
   updatedAt: "2026-07-25",
   cover: {

@@ -69,6 +69,16 @@
       "source": "/ristrutturazioni/ristrutturare-bagno-costi/",
       "destination": "https://www.rassegnaedile.it/ristrutturazioni/ristrutturare-bagno-costi-tempi/",
       "permanent": true
+    },
+    {
+      "source": "/autori/marco-ferri",
+      "destination": "/redazione",
+      "permanent": true
+    },
+    {
+      "source": "/autori/chiara-bruno",
+      "destination": "/redazione",
+      "permanent": true
     }
   ]
 }

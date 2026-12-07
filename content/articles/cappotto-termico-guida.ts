@@ -15,7 +15,7 @@ export const cappottoTermicoGuida: Article = {
     "isolamento a cappotto",
     "cappotto termico interno o esterno",
   ],
-  author: "marco-ferri",
+  author: "redazione",
   publishedAt: "2026-07-16",
   updatedAt: "2026-07-21",
   cover: {
