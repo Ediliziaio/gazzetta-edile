@@ -1,4 +1,5 @@
 import anasCalabria from "./anas-calabria-28-miliardi-ss-106";
+import campiFlegreiDl205 from "./dl-205-2026-campi-flegrei-piano-straordinario";
 import condono2027 from "./condono-edilizio-2027-condominio-parti-comuni-documenti";
 import nuovaGuida from "./battiscopa-pavimento-raccordi-scelta";
 import { editorialNative } from "./editorial-native";
@@ -42,6 +43,7 @@ import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 
 // Registro di tutti gli articoli. Aggiungere qui ogni nuovo articolo.
 export const articles: Article[] = [
+  campiFlegreiDl205,
   anasCalabria,
   condono2027,
   nuovaGuida,
