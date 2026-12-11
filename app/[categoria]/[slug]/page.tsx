@@ -37,6 +37,7 @@ export async function generateMetadata({
   const a = getArticle(categoria, slug);
   if (!a) return {};
   const path = `/${a.category}/${a.slug}`;
+  const socialImage = a.ogImage ?? a.cover.src;
   return {
     title: a.metaTitle.includes(SITE.name) ? { absolute: a.metaTitle } : a.metaTitle,
     description: a.metaDescription,
@@ -47,7 +48,13 @@ export async function generateMetadata({
       title: a.metaTitle,
       description: a.metaDescription,
       url: path,
-      images: [{ url: a.cover.src, alt: a.cover.alt }],
+      images: [
+        {
+          url: socialImage,
+          alt: a.cover.alt,
+          ...(a.ogImage ? { width: 1200, height: 630 } : {}),
+        },
+      ],
       publishedTime: a.publishedAt,
       modifiedTime: a.updatedAt,
     },
@@ -55,7 +62,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: a.metaTitle,
       description: a.metaDescription,
-      images: [a.cover.src],
+      images: [socialImage],
     },
   };
 }
@@ -91,7 +98,7 @@ export default async function ArticlePage({
     ...(a.sponsor ? { sponsor: { "@type": "Organization", name: a.sponsor } } : {}),
     headline: a.title,
     description: a.metaDescription,
-    image: [absoluteUrl(a.cover.src)],
+    image: [absoluteUrl(a.cover.src), ...(a.ogImage ? [absoluteUrl(a.ogImage)] : [])],
     datePublished: a.publishedAt,
     dateModified: a.updatedAt,
     inLanguage: "it-IT",

@@ -35,6 +35,8 @@ export interface Article {
   publishedAt: string; // ISO date
   updatedAt: string; // ISO date
   cover: { src: string; alt: string; caption?: string };
+  /** Copertina 1200×630 per Open Graph e Twitter, se diversa dall'hero. */
+  ogImage?: string;
   faq: Faq[];
   related: string[]; // slugs
   pillar: boolean;
