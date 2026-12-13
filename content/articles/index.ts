@@ -1,3 +1,4 @@
+import { acquaCaldaAttesaLitri } from "./acqua-calda-rubinetto-attesa-litri";
 import { misurareConsumiPompaCalore } from "./misurare-consumi-reali-pompa-di-calore";
 import anasCalabria from "./anas-calabria-28-miliardi-ss-106";
 import campiFlegreiDl205 from "./dl-205-2026-campi-flegrei-piano-straordinario";
@@ -44,6 +45,7 @@ import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 
 // Registro di tutti gli articoli. Aggiungere qui ogni nuovo articolo.
 export const articles: Article[] = [
+  acquaCaldaAttesaLitri,
   misurareConsumiPompaCalore,
   campiFlegreiDl205,
   anasCalabria,
