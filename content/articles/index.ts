@@ -1,3 +1,4 @@
+import { passaportoBatteriaConsegna } from "./passaporto-batteria-fotovoltaica-consegna";
 import { vmcPortataBocchetteFiltri } from "./vmc-portata-bocchette-filtri";
 import { potenzaPompaProgetto } from "./pompa-di-calore-potenza-temperatura-progetto";
 import { acquaCaldaAttesaLitri } from "./acqua-calda-rubinetto-attesa-litri";
@@ -47,6 +48,7 @@ import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 
 // Registro di tutti gli articoli. Aggiungere qui ogni nuovo articolo.
 export const articles: Article[] = [
+  passaportoBatteriaConsegna,
   vmcPortataBocchetteFiltri,
   potenzaPompaProgetto,
   acquaCaldaAttesaLitri,
