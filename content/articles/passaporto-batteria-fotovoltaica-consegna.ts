@@ -21,7 +21,6 @@ export const passaportoBatteriaConsegna: Article = {
     "alt": "Un installatore consulta una scheda di consegna accanto a una batteria stazionaria domestica.",
     "caption": "Immagine illustrativa generata con IA; non mostra un modello commerciale."
   },
-  "ogImage": "/editorial-assets/passaporto-batteria-fotovoltaica-consegna.png",
   "faq": [
     {
       "q": "La data del preventivo stabilisce se serve il passaporto?",
