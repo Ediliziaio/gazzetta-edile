@@ -17,10 +17,11 @@ export const passaportoBatteriaConsegna: Article = {
   "publishedAt": "2026-12-14",
   "updatedAt": "2026-12-14",
   "cover": {
-    "src": "/editorial-assets/passaporto-batteria-fotovoltaica-consegna.png",
+    "src": "/editorial-assets/passaporto-batteria-fotovoltaica-consegna.webp",
     "alt": "Un installatore consulta una scheda di consegna accanto a una batteria stazionaria domestica.",
     "caption": "Immagine illustrativa generata con IA; non mostra un modello commerciale."
   },
+  "ogImage": "/editorial-assets/passaporto-batteria-fotovoltaica-consegna.webp",
   "faq": [
     {
       "q": "La data del preventivo stabilisce se serve il passaporto?",
