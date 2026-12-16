@@ -49,7 +49,10 @@ import { casaDomotica } from "./casa-domotica-guida";
 import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 
 // Registro di tutti gli articoli. Aggiungere qui ogni nuovo articolo.
+import { unitaEsternaPompaCalore } from "./unita-esterna-pompa-calore-rumore-posizione";
+
 export const articles: Article[] = [
+  unitaEsternaPompaCalore,
   cappaAspiranteFiltrante,
   termostatoCameraFredda,
   passaportoBatteriaConsegna,
