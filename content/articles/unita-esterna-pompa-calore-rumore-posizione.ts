@@ -21,7 +21,7 @@ export const unitaEsternaPompaCalore: Article = {
     "caption": "Immagine illustrativa generata con IA; non documenta un impianto specifico."
   },
   "ogImage": "/editorial-assets/unita-esterna-pompa-calore-rumore-posizione.webp",
-  "relatedSlugs": [
+  "faq": [{"q":"La modalità silenziosa garantisce meno disturbo in tutte le condizioni?","a":"No. Chiedi al tecnico di verificare le condizioni di funzionamento rilevanti e il risultato nel punto sensibile."}],"related": [
     "pompe-di-calore-guida",
     "caldaia-o-pompa-di-calore",
     "pompa-di-calore-potenza-temperatura-progetto"
