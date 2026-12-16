@@ -7,6 +7,7 @@ import { CookiePreferencesLink } from "./CookieBanner";
 const SERVICE_LINKS = [
   { href: "/chi-siamo", label: "Chi siamo" },
   { href: "/redazione", label: "Redazione" },
+  { href: "/diventa-autore", label: "Diventa autore" },
   { href: "/contatti", label: "Contatti" },
   { href: "/pubblicita", label: "Pubblicità" },
   { href: "/mappa", label: "Mappa del sito" },

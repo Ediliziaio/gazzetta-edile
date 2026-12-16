@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/chi-siamo",
     "/redazione",
+    "/diventa-autore",
     "/contatti",
     "/pubblicita",
     "/mappa",

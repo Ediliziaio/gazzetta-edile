@@ -47,6 +47,9 @@ export function Header() {
             <Link href="/cerca" className="flex items-center gap-1.5 text-white/60 transition-colors hover:text-white">
               <SearchIcon className="h-3.5 w-3.5" /> Cerca
             </Link>
+            <Link href="/diventa-autore" className="hidden text-white/60 transition-colors hover:text-white lg:block">
+              Diventa autore
+            </Link>
             <Link href="/contatti" className="hidden text-white/60 transition-colors hover:text-white sm:block">
               Newsletter
             </Link>
