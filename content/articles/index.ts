@@ -1,3 +1,4 @@
+import { cappaAspiranteFiltrante } from "./cappa-aspirante-filtrante-vapore-scarico";
 import { termostatoCameraFredda } from "./termostato-corridoio-camera-fredda-radiatori";
 import { passaportoBatteriaConsegna } from "./passaporto-batteria-fotovoltaica-consegna";
 import { vmcPortataBocchetteFiltri } from "./vmc-portata-bocchette-filtri";
@@ -49,6 +50,7 @@ import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 
 // Registro di tutti gli articoli. Aggiungere qui ogni nuovo articolo.
 export const articles: Article[] = [
+  cappaAspiranteFiltrante,
   termostatoCameraFredda,
   passaportoBatteriaConsegna,
   vmcPortataBocchetteFiltri,
