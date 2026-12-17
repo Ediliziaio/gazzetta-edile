@@ -1,3 +1,4 @@
+import { asciugatriceNicchiaColonna } from "./asciugatrice-pompa-calore-nicchia-colonna-scarico";
 import { cappaAspiranteFiltrante } from "./cappa-aspirante-filtrante-vapore-scarico";
 import { termostatoCameraFredda } from "./termostato-corridoio-camera-fredda-radiatori";
 import { passaportoBatteriaConsegna } from "./passaporto-batteria-fotovoltaica-consegna";
@@ -52,6 +53,7 @@ import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 import { unitaEsternaPompaCalore } from "./unita-esterna-pompa-calore-rumore-posizione";
 
 export const articles: Article[] = [
+  asciugatriceNicchiaColonna,
   unitaEsternaPompaCalore,
   cappaAspiranteFiltrante,
   termostatoCameraFredda,
