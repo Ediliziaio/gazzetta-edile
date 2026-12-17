@@ -19,8 +19,8 @@ export const AUTHORS: Record<string, Author> = {
   "armando-rossi": {
     id: "armando-rossi",
     name: "Avv. Armando Rossi",
-    role: "Avvocato massimo esperto in Edilizia Legale",
-    bio: "Avvocato massimo esperto in Edilizia Legale, si occupa di diritto dell’edilizia e degli appalti privati. Assiste imprese di costruzioni, artigiani e committenti in materia di contratti d’appalto, recupero crediti, difetti costruttivi e contenzioso di cantiere. Scrive su edilizialegale.it.",
+    role: "Appalti privati e difetti costruttivi",
+    bio: "Gli articoli di Armando Rossi per Gazzetta Edile affrontano il rapporto fra lavori concordati, documenti di cantiere e difetti riscontrati dopo la consegna.",
     sameAs: [],
   },
 };

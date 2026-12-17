@@ -80,9 +80,16 @@ export default async function AutorePage({
           </div>
         </header>
 
+        {author.id === "armando-rossi" && (
+          <section className="mt-8 max-w-2xl">
+            <h2 className="font-head text-2xl font-bold">Come leggere il caso del cappotto termico</h2>
+            <p className="mt-3">Prima di aprire la <Link className="underline" href="/materiali-da-costruzione/cappotto-termico-difettoso">guida sul cappotto difettoso</Link>, ricostruisci tre momenti del lavoro. Quale finitura era prevista nel capitolato? Che cosa è stato consegnato? Quando hai notato il primo segno sulla facciata?</p>
+            <p className="mt-3">Abbina una foto datata a ogni zona e conserva il riferimento al documento che descrive la lavorazione. Una macchia visibile e la sua possibile causa sono due informazioni da tenere separate.</p>
+          </section>
+        )}
         <section className="mt-8">
           <h2 className="section-flag mb-5 text-[1.3rem]">
-            Articoli di {author.name.split(" ")[0]}
+            Articoli di {author.id === "armando-rossi" ? author.name : author.name.split(" ")[0]}
           </h2>
           {articles.length ? (
             <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
