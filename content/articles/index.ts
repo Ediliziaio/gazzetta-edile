@@ -9,6 +9,7 @@ import { potenzaPompaProgetto } from "./pompa-di-calore-potenza-temperatura-prog
 import { acquaCaldaAttesaLitri } from "./acqua-calda-rubinetto-attesa-litri";
 import { misurareConsumiPompaCalore } from "./misurare-consumi-reali-pompa-di-calore";
 import anasCalabria from "./anas-calabria-28-miliardi-ss-106";
+import pedemontanaMarche from "./pedemontana-marche-castelraimondo-terzo-stralcio";
 import campiFlegreiDl205 from "./dl-205-2026-campi-flegrei-piano-straordinario";
 import condono2027 from "./condono-edilizio-2027-condominio-parti-comuni-documenti";
 import nuovaGuida from "./battiscopa-pavimento-raccordi-scelta";
@@ -67,6 +68,7 @@ export const articles: Article[] = [
   acquaCaldaAttesaLitri,
   misurareConsumiPompaCalore,
   campiFlegreiDl205,
+  pedemontanaMarche,
   anasCalabria,
   condono2027,
   nuovaGuida,
