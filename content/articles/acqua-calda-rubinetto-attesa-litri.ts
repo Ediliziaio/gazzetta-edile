@@ -15,7 +15,7 @@ export const acquaCaldaAttesaLitri: Article = {
   ],
   "author": "redazione",
   "publishedAt": "2026-12-13",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-20",
   "cover": {
     "src": "/editorial-assets/acqua-calda-rubinetto-attesa-litri.webp",
     "alt": "Una caraffa graduata nel lavabo raccoglie l’acqua che esce dal rubinetto.",
@@ -110,6 +110,10 @@ export const acquaCaldaAttesaLitri: Article = {
     {
       "type": "p",
       "text": "Immagina che il punto A, dopo una notte senza usi noti, mostri il cambiamento a 9 secondi con 0,6 litri. In una seconda mattina, con un intervallo di sosta simile, il punto B lo mostri a 33 secondi con 2,2 litri. I due rapporti indicano una portata media di circa 4 litri al minuto. La differenza fra i punti è 24 secondi e 1,6 litri, misurati rispetto allo stesso criterio osservativo. Scrivi «esempio simulato» se lo usi per capire come annotare i tuoi numeri: non è un dato tipico per un appartamento."
+    },
+    {
+      "type": "p",
+      "text": "Scarica il [registro delle prove ai rubinetti](https://www.gazzettaedile.it/risorse/registro-attesa-acqua.csv). Le prime due righe riprendono i numeri dell’esempio. Usa quelle vuote per le tue misure. Se hai registrato il tempo ma ti manca il volume, lascia la colonna dei litri vuota. Inserire zero farebbe sembrare che dal rubinetto non sia uscita acqua."
     },
     {
       "type": "p",
