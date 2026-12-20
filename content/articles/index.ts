@@ -1,3 +1,4 @@
+import { scaldacquaAriaLocale } from "./scaldacqua-pompa-calore-raffredda-locale";
 import grandiCantieri2026 from "./grandi-cantieri-2026-genova-perugia-ancona";
 import { lavastoviglieBicchieriBianchi } from "./lavastoviglie-bicchieri-bianchi-durezza-acqua-sale";
 import { vmcPareteGocce } from "./vmc-parete-gocce-condensa-pioggia";
@@ -57,6 +58,7 @@ import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 import { unitaEsternaPompaCalore } from "./unita-esterna-pompa-calore-rumore-posizione";
 
 export const articles: Article[] = [
+  scaldacquaAriaLocale,
   grandiCantieri2026,
   lavastoviglieBicchieriBianchi,
   vmcPareteGocce,
