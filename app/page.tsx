@@ -102,6 +102,9 @@ export default function HomePage() {
                   </li>
                 ))}
               </ol>
+              <Link href="/impianti/acqua-calda-rubinetto-attesa-litri" className="block border-t border-line px-5 py-4 font-serif font-semibold text-bordeaux underline underline-offset-4 hover:text-charcoal">
+                Quanti litri scorrono prima che arrivi l’acqua calda? Calcolali in base al tempo di attesa
+              </Link>
             </div>
 
             <AdSlot format="rectangle" />
