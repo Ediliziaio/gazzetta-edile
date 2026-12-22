@@ -1,3 +1,4 @@
+import { scaldacquaSottotetto } from "./scaldacqua-pompa-calore-sottotetto-accesso";
 import { pompaCaloreAcquaSbrinamento } from "./pompa-calore-acqua-sbrinamento-scarico-gelo";
 import { scaldacquaAriaLocale } from "./scaldacqua-pompa-calore-raffredda-locale";
 import grandiCantieri2026 from "./grandi-cantieri-2026-genova-perugia-ancona";
@@ -59,6 +60,7 @@ import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 import { unitaEsternaPompaCalore } from "./unita-esterna-pompa-calore-rumore-posizione";
 
 export const articles: Article[] = [
+  scaldacquaSottotetto,
   pompaCaloreAcquaSbrinamento,
   scaldacquaAriaLocale,
   grandiCantieri2026,
