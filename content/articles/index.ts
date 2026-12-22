@@ -1,3 +1,4 @@
+import { pompaCaloreBalcone } from "./pompa-calore-balcone-spazio-manutenzione";
 import { scaldacquaSottotetto } from "./scaldacqua-pompa-calore-sottotetto-accesso";
 import { pompaCaloreAcquaSbrinamento } from "./pompa-calore-acqua-sbrinamento-scarico-gelo";
 import { scaldacquaAriaLocale } from "./scaldacqua-pompa-calore-raffredda-locale";
@@ -60,6 +61,7 @@ import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 import { unitaEsternaPompaCalore } from "./unita-esterna-pompa-calore-rumore-posizione";
 
 export const articles: Article[] = [
+  pompaCaloreBalcone,
   scaldacquaSottotetto,
   pompaCaloreAcquaSbrinamento,
   scaldacquaAriaLocale,
