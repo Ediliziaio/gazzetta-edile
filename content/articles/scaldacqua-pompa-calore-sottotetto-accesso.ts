@@ -6,7 +6,7 @@ export const scaldacquaSottotetto: Article = {
   "title": "Scaldacqua a pompa di calore nel sottotetto: cosa controllare prima di scegliere",
   "metaTitle": "Scaldacqua a pompa di calore nel sottotetto: verifiche",
   "metaDescription": "Scaldacqua nel sottotetto? Verifica accesso, massa a pieno carico, altezza di servizio e temperature del vano prima di ordinare il modello.",
-  "abstract": "Testo generato con IA. Prima di scegliere uno scaldacqua a pompa di calore per il sottotetto, verifica tragitto di consegna, massa a pieno carico, spazio di manutenzione e temperature del locale. Che il cilindro entri fra le travi non dimostra l’idoneità della posizione.",
+  "abstract": "Prima di scegliere uno scaldacqua a pompa di calore per il sottotetto, verifica tragitto di consegna, massa a pieno carico, spazio di manutenzione e temperature del locale. Che il cilindro entri fra le travi non dimostra l’idoneità della posizione.",
   "keywordPrimary": "scaldacqua a pompa di calore in sottotetto",
   "keywordsSecondary": [
     "scaldacqua pompa di calore soffitta passaggio scala",

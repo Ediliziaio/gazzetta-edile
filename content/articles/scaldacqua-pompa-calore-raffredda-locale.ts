@@ -6,7 +6,7 @@ export const scaldacquaAriaLocale: Article = {
   "title": "Lo scaldacqua a pompa di calore raffredda la stanza?",
   "metaTitle": "Scaldacqua a pompa di calore: raffredda la stanza?",
   "metaDescription": "Dove prende e scarica aria lo scaldacqua a pompa di calore? Verifica volume, condensa e rumore del locale prima di scegliere.",
-  "abstract": "Testo generato con IA. Lo scaldacqua può raffreddare la stanza se aspira e restituisce aria nello stesso locale. Prima di scegliere, verifica con l’installatore il volume richiesto dal modello, dove entra e dove esce l’aria, il percorso della condensa e l’effetto sul comfort in inverno.",
+  "abstract": "Lo scaldacqua può raffreddare la stanza se aspira e restituisce aria nello stesso locale. Prima di scegliere, verifica con l’installatore il volume richiesto dal modello, dove entra e dove esce l’aria, il percorso della condensa e l’effetto sul comfort in inverno.",
   "keywordPrimary": "scaldacqua pompa di calore raffredda stanza",
   "keywordsSecondary": [
     "scaldacqua pompa di calore volume locale",
