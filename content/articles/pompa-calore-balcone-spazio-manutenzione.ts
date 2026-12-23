@@ -6,7 +6,7 @@ export const pompaCaloreBalcone: Article = {
   "title": "Pompa di calore sul balcone: come verificare gli spazi di manutenzione",
   "metaTitle": "Pompa di calore sul balcone: spazi di manutenzione",
   "metaDescription": "Unità esterna sul balcone? Confronta gli spazi liberi di manutenzione, pannelli, soletta e schermature con le tavole del modello prima di confermare.",
-  "abstract": "Testo generato con IA. L’unità esterna non richiede solo spazio per il passaggio dell’aria: anche pannelli di servizio, ostacoli e spazi di sicurezza vanno verificati sull’esatto modello prima dell’ordine.",
+  "abstract": "L’unità esterna non richiede solo spazio per il passaggio dell’aria: anche pannelli di servizio, ostacoli e spazi di sicurezza vanno verificati sull’esatto modello prima dell’ordine.",
   "keywordPrimary": "pompa di calore balcone spazio manutenzione",
   "keywordsSecondary": [
     "accesso pannelli unità esterna pompa di calore",

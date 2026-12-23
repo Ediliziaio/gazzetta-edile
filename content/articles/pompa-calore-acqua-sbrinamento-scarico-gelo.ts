@@ -6,7 +6,7 @@ export const pompaCaloreAcquaSbrinamento: Article = {
   "title": "Pompa di calore: dove scaricare l’acqua dello sbrinamento?",
   "metaTitle": "Pompa di calore: scarico dello sbrinamento e rischio gelo",
   "metaDescription": "Acqua sotto l’unità esterna? Segui il percorso dello sbrinamento e verifica con l’installatore scarico, gelo e passaggi prima della posa.",
-  "abstract": "Testo generato con IA. L’acqua dello sbrinamento può essere normale. Non lo è bagnare un percorso che può gelare: prima della posa chiedi all’installatore di verificare modello, uscita dell’acqua e recapito.",
+  "abstract": "L’acqua dello sbrinamento può essere normale. Non lo è bagnare un percorso che può gelare: prima della posa chiedi all’installatore di verificare modello, uscita dell’acqua e recapito.",
   "keywordPrimary": "scarico acqua sbrinamento pompa di calore",
   "keywordsSecondary": [
     "condensa pompa di calore unità esterna",

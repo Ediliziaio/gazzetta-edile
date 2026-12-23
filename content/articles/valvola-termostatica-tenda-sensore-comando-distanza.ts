@@ -6,7 +6,7 @@ export const valvolaTendaRemota: Article = {
   "title": "Valvola termostatica dietro una tenda: sensore a distanza o comando a distanza?",
   "metaTitle": "Valvola termostatica e tenda: sensore o comando remoto?",
   "metaDescription": "Tenda davanti al radiatore? Confronta sensore remoto, manopola a distanza e sistemi connessi: tre funzioni da chiedere al tecnico prima dell’acquisto.",
-  "abstract": "Testo generato con IA. Se la tenda non si può spostare, identifica dove il dispositivo misura la temperatura, da dove puoi impostarla e se il sistema comanda anche il generatore. Sono tre funzioni diverse: il codice del prodotto e lo schema dell’impianto devono chiarire quali sono disponibili.",
+  "abstract": "Se la tenda non si può spostare, identifica dove il dispositivo misura la temperatura, da dove puoi impostarla e se il sistema comanda anche il generatore. Sono tre funzioni diverse: il codice del prodotto e lo schema dell’impianto devono chiarire quali sono disponibili.",
   "keywordPrimary": "valvola termostatica tenda sensore a distanza",
   "keywordsSecondary": [
     "comando termostatico manopola a distanza",
