@@ -107,9 +107,9 @@
 
 /* ---------- Testata ---------- */
 .testata { position: relative; z-index: 50; background: #fff; }
-.testata-riga { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding-block: 16px 14px; }
+.testata-riga { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding-block: 8px; }
 .marchio {
-  font-family: var(--titoli); font-weight: 800; font-size: clamp(56px, 7.1vw, 92px); line-height: 0.95;
+  font-family: var(--titoli); font-weight: 800; font-size: clamp(44px, 4vw, 56px); line-height: 1;
   letter-spacing: -0.04em; color: var(--inchiostro); white-space: nowrap;
 }
 .orecchio { font-size: 14px; line-height: 1.4; color: var(--grigio); max-width: 230px; }
@@ -117,16 +117,17 @@
 .orecchio .oggi::first-letter { text-transform: uppercase; }
 .orecchio-dx { justify-self: end; max-width: none; text-align: right; }
 .orecchio-dx p { display: flex; justify-content: flex-end; align-items: center; gap: 18px; }
-.orecchio-dx p + p { margin-top: 8px; }
+.orecchio-dx p + p { margin-top: 2px; }
 .orecchio-dx a:not(.tasto):hover { color: var(--ritorno); text-decoration: underline; text-underline-offset: 4px; }
-.orecchio-dx .cerca { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; font-weight: 650; color: var(--inchiostro); font-size: 15px; }
+.orecchio-dx .cerca { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; font-weight: 650; color: var(--inchiostro); font-size: 15px; }
+.orecchio-dx .tasto { min-height: 36px; padding-inline: 16px; }
 .testata-menu, .testata-lente, .solo-tel, .indice button { display: none; }
 
 .rubriche { border-top: 1px solid var(--inchiostro); }
 /* La tubazione: mandata e ritorno corrono sotto il menu, e solo lì. */
 .testata::after { content: ""; display: block; height: 9px; border-top: 3px solid var(--mandata); border-bottom: 3px solid var(--ritorno); }
 .rubriche ul { display: flex; justify-content: center; gap: 0 clamp(14px, 2.3vw, 32px); }
-.rubriche a { position: relative; display: block; line-height: 44px; font-size: 15.5px; font-weight: 600; color: var(--inchiostro); white-space: nowrap; }
+.rubriche a { position: relative; display: block; line-height: 40px; font-size: 15.5px; font-weight: 600; color: var(--inchiostro); white-space: nowrap; }
 .rubriche a::after { content: ""; position: absolute; inset: auto 0 7px; height: 2px; background: transparent; }
 .rubriche a:hover::after { background: var(--ritorno); }
 .rubriche a[aria-current] { color: var(--mandata); }
