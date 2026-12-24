@@ -233,8 +233,8 @@ export default async function ArticlePage({
               <p className="avvertenza">{SITE.name} — contenuti informativi. Verifica sempre normative e incentivi vigenti.</p>
               <div className="ultimi">
                 <p className="ultimi-nome">Ultimi articoli</p>
-                {ultimi.map((x) => (
-                  <Voce key={x.slug} article={x} testo={false} sizes="96px" />
+                {ultimi.map((x, i) => (
+                  <Voce key={x.slug} article={x} forma={i ? "breve" : "colonna"} testo={false} sizes="252px" />
                 ))}
               </div>
             </aside>

@@ -138,7 +138,7 @@
 .voce-foto img, .apertura-foto img, .apre-foto img { object-fit: cover; }
 .voce-titolo { font-size: 21px; line-height: 1.16; font-weight: 620; letter-spacing: -0.012em; }
 .voce-titolo a::after { content: ""; position: absolute; inset: 0; }
-.voce-titolo a:hover, .apertura h2 a:hover, .capofila h2 a:hover, .registro a:hover {
+.voce-titolo a:hover, .apertura h2 a:hover, .capofila h2 a:hover {
   text-decoration: underline; text-decoration-color: var(--ritorno); text-decoration-thickness: 2px; text-underline-offset: 3px;
 }
 .voce-testo { margin-top: 7px; font-size: 16px; line-height: 1.47; color: var(--grigio); }
@@ -213,9 +213,9 @@ figcaption { margin-top: 7px; font-size: 13.5px; line-height: 1.4; color: var(--
 
 /* Efficienza: quattro ritratti */
 .ritratti, .aziende { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin-top: 24px; }
-.ritratti .voce-foto { aspect-ratio: 4 / 5; }
+.ritratti .voce-foto { aspect-ratio: 0.92; }
 .ritratti .voce-titolo { font-size: 23px; line-height: 1.12; }
-.aziende .voce-foto { aspect-ratio: 3 / 2; }
+.aziende .voce-foto { aspect-ratio: 1.8; }
 .aziende .voce-titolo { font-size: 20px; }
 .brevi { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 32px; margin-top: 26px; }
 .brevi-3, .brevi-5, .brevi-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -232,22 +232,20 @@ figcaption { margin-top: 7px; font-size: 13.5px; line-height: 1.4; color: var(--
 .sportello .voce-breve:first-child { padding-top: 0; border-top: 0; }
 .sportello .voce-breve .voce-titolo { font-size: 21px; }
 
-/* Materiali: uno largo e due stretti */
-.banco { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; margin-top: 24px; }
-.banco .voce-colonna .voce-foto { aspect-ratio: 0.92; }
+/* Materiali e normative sulla stessa riga */
+.affiancate { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 0 56px; margin-top: 44px; }
+.affiancate .capo { display: flex; align-items: baseline; justify-content: space-between; gap: 0 16px; text-align: left; }
+.affiancate .capo h2 { padding: 0; font-size: 31px; }
+.affiancate .capo .tutti { position: static; margin: 0; max-width: none; white-space: nowrap; }
+.banco { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 0 28px; margin-top: 22px; }
+.banco .voce-forte .voce-foto { aspect-ratio: 1.42; }
+.banco .voce-colonna .voce-foto { aspect-ratio: 0.88; }
 .banco .voce-colonna .voce-titolo { font-size: 23px; }
 
-/* Normative: foto a sinistra, tavole disegnate a destra */
-.normative { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); gap: 0 40px; margin-top: 24px; }
-.normative .voce-forte .voce-foto { aspect-ratio: 4 / 3; }
-.tavole { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 30px; align-content: space-between; }
-.tavole .voce-riga:not(.senza-foto) { grid-template-columns: 132px minmax(0, 1fr); gap: 0 16px; }
-.tavole .voce-foto { aspect-ratio: 0.74; }
-.tavole .voce-foto img { object-position: 50% 30%; }
-.tavole .voce-titolo { font-size: 19.5px; }
-.tavole-larghe .voce-foto { aspect-ratio: 1.12; }
-.tavole-larghe .voce-titolo { font-size: 23px; line-height: 1.12; }
-.tavole .senza-foto { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--filo); }
+.avvisi { margin-top: 22px; }
+.avvisi .voce-colonna { padding-bottom: 16px; }
+.avvisi .voce-colonna .voce-foto { aspect-ratio: 1.5; }
+.avvisi .voce-colonna .voce-titolo { font-size: 23px; line-height: 1.14; }
 
 /* Rubriche piccole e annuncio */
 .piccole { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 300px; gap: 0 30px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--inchiostro); }
@@ -257,11 +255,6 @@ figcaption { margin-top: 7px; font-size: 13.5px; line-height: 1.4; color: var(--
 .piccole .voce-colonna.senza-foto .voce-corpo { padding-top: 0; }
 .piccole .voce-colonna .voce-titolo { font-size: 23px; line-height: 1.12; }
 .piccole .tutti { padding-top: 12px; border-top: 1px solid var(--filo); }
-.registro { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--inchiostro); }
-.registro h2 { font-size: 25px; font-weight: 680; letter-spacing: -0.02em; margin-bottom: 8px; }
-.registro ul { columns: 3; column-gap: 36px; }
-.registro li { break-inside: avoid; border-bottom: 1px solid var(--filo); }
-.registro a { display: block; padding: 9px 0; font-size: 16px; line-height: 1.35; font-weight: 500; }
 .di-che-cosa { margin-top: 20px; font-size: 15.5px; line-height: 1.5; }
 .di-che-cosa p + p { margin-top: 10px; }
 
@@ -354,9 +347,10 @@ figcaption { margin-top: 7px; font-size: 13.5px; line-height: 1.4; color: var(--
 .avvertenza { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--grigio); }
 .ultimi { position: sticky; top: 20px; margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--inchiostro); }
 .ultimi .voce { padding: 12px 0; border-top: 1px solid var(--filo); }
-.ultimi .voce-riga:not(.senza-foto) { grid-template-columns: minmax(0, 1fr) 88px; gap: 0 12px; }
-.ultimi .voce-foto { order: 2; aspect-ratio: 1; }
-.ultimi .voce-titolo { font-family: var(--titoli); font-size: 16.5px; line-height: 1.22; }
+.ultimi .voce-colonna { padding-top: 0; border-top: 0; }
+.ultimi .voce-foto { aspect-ratio: 1.6; }
+.ultimi .voce-titolo { font-family: var(--titoli); font-size: 18px; line-height: 1.22; }
+.ultimi .voce-colonna .voce-titolo { font-size: 20px; line-height: 1.18; }
 
 .prosa { font-size: 18px; line-height: 1.66; }
 .prosa p { margin-block: 17px; }
@@ -506,8 +500,6 @@ figcaption { margin-top: 7px; font-size: 13.5px; line-height: 1.4; color: var(--
   .apre-ritaglio .risposta-testo, .apre-sola .risposta-testo { font-size: 22px; }
   .caldo .righe .voce-riga:not(.senza-foto) { grid-template-columns: 150px minmax(0, 1fr); }
   .caldo .righe .voce-titolo { font-size: 19px; }
-  .tavole { gap: 22px 22px; }
-  .tavole .voce-riga:not(.senza-foto) { grid-template-columns: 90px minmax(0, 1fr); gap: 0 14px; }
   .coppie .voce-riga:not(.senza-foto) { grid-template-columns: 170px minmax(0, 1fr); }
   .piccole { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .piccole > div { grid-column: 1 / -1; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 30px; margin-top: 28px; }
@@ -553,7 +545,8 @@ figcaption { margin-top: 7px; font-size: 13.5px; line-height: 1.4; color: var(--
   .terzi .voce-foto { display: block; }
   .capo h2 { font-size: 36px; padding-inline: 0; }
   .capo .tutti, .fascia-chiara .capo .tutti { position: static; max-width: none; margin-top: 6px; text-align: center; }
-  .caldo, .normative, .sportello { grid-template-columns: minmax(0, 1fr); gap: 20px 0; }
+  .affiancate { grid-template-columns: minmax(0, 1fr); gap: 44px 0; }
+  .caldo, .sportello { grid-template-columns: minmax(0, 1fr); gap: 20px 0; }
   .caldo .righe .voce:first-child, .sportello .voce-breve:first-child { padding-top: 18px; border-top: 1px solid var(--filo); }
   .righe { justify-content: flex-start; gap: 18px 0; }
   .sportello .righe { gap: 0; }
@@ -568,7 +561,6 @@ figcaption { margin-top: 7px; font-size: 13.5px; line-height: 1.4; color: var(--
   .lettura-lato { grid-area: auto; margin-top: 34px; }
   .lettura-lato .pub-skyscraper { display: none; }
   .ultimi { position: static; margin-top: 18px; }
-  .registro ul { columns: 2; }
   .rimandi ul { columns: 2; column-gap: 32px; }
   .rimandi li, .rimandi li:first-child { border-top: 1px solid var(--filo); break-inside: avoid; }
 }
@@ -622,27 +614,17 @@ figcaption { margin-top: 7px; font-size: 13.5px; line-height: 1.4; color: var(--
   .ritratti .voce-titolo, .aziende .voce-titolo { font-size: 18.5px; line-height: 1.16; }
   .ritratti .voce-corpo, .aziende .voce-corpo { padding-top: 9px; }
   .aziende .sponsor { font-size: 13.5px; }
-  .tavole-larghe .voce-colonna:not(.senza-foto) { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 0 14px; align-items: start; }
-  .tavole-larghe .voce-colonna .voce-foto { order: 2; }
-  .tavole-larghe .voce-colonna .voce-corpo { padding-top: 0; }
-  .tavole-larghe .voce-colonna .voce-testo { display: none; }
   .brevi { display: block; margin-top: 22px; }
   .brevi .voce-breve { padding-bottom: 13px; border-color: var(--filo); }
   .sportello .voce-forte:not(.senza-foto) { display: block; }
   .sportello .voce-forte .voce-foto { aspect-ratio: 3 / 2; }
   .sportello .voce-forte .voce-corpo { padding-top: 12px; }
   .banco { display: block; }
+  .banco .voce-colonna:not(.senza-foto) .voce-testo { display: none; }
   .banco .voce + .voce { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--filo); }
-  .normative .voce-forte .voce-foto { aspect-ratio: 3 / 2; }
-  .tavole { display: block; }
-  .tavole .voce { padding: 16px 0; border-top: 1px solid var(--filo); }
-  .tavole .voce-riga:not(.senza-foto) { grid-template-columns: minmax(0, 1fr) 96px; }
-  .tavole .voce-foto { aspect-ratio: 0.86; }
   .piccole { grid-template-columns: minmax(0, 1fr); gap: 36px 0; margin-top: 40px; }
   .piccole > div { display: block; margin-top: 0; }
   .piccole .voce-colonna .voce-titolo { font-size: 25px; }
-  .registro ul { columns: auto; }
-  .registro a { padding: 11px 0; }
 
   .pub-striscia, .prosa .pub-striscia { display: block; margin-top: 26px; padding-block: 8px 10px; }
   .pub-striscia .pub-nota { display: block; margin-bottom: 4px; }

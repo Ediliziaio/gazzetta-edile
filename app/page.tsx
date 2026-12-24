@@ -10,6 +10,9 @@ import { CAMPO, distributore, fotoElenco, getApertura, haFoto, perCircuito, prim
 /** Le rubriche più piccole chiudono la pagina, una accanto all'altra. */
 const PICCOLE = ["serramenti-e-infissi", "ristrutturazioni", "tecnologie-e-innovazione"];
 
+/** I circuiti che stanno in due metà affiancate. */
+const GEMELLI = ["aria", "elettrico", "altro"];
+
 const senzaSponsor = (articoli: Article[]) => articoli.filter((a) => !a.sponsor);
 
 export default function HomePage() {
@@ -22,21 +25,20 @@ export default function HomePage() {
   const secondi = prendi(senzaSponsor(campo).filter(haFoto), 2);
   const terzi = prendi(senzaSponsor(campo), 2);
   const appena = prendi(senzaSponsor(tutti), 5);
-  // Quattro per circuito: chi ha la foto passa davanti, gli altri finiscono nel registro in fondo.
+  // Quattro per circuito, due nelle metà affiancate: chi ha la foto passa davanti, gli altri stanno in /impianti.
   const circuiti = Object.fromEntries(
     perCircuito(senzaSponsor(campo))
-      .map((c) => ({ ...c, articoli: prendi(primaLeFoto(c.articoli), 4) }))
+      .map((c) => ({ ...c, articoli: prendi(primaLeFoto(c.articoli), GEMELLI.includes(c.id) ? 2 : 4) }))
       .filter((c) => c.articoli.length)
       .map((c) => [c.id, c]),
   );
   const rubrica = (slug: string, n: number) => prendi(primaLeFoto(senzaSponsor(getArticlesByCategory(slug))), n);
   const incentivi = rubrica("incentivi-e-bonus", 4);
-  const efficienza = rubrica("efficienza-energetica", 7);
-  const materiali = rubrica("materiali-da-costruzione", 9);
-  const normative = rubrica("normative", 6);
-  const piccole = PICCOLE.map((slug) => ({ slug, articoli: rubrica(slug, 4) })).filter((p) => p.articoli.length);
+  const efficienza = rubrica("efficienza-energetica", 4);
+  const materiali = rubrica("materiali-da-costruzione", 2);
+  const normative = rubrica("normative", 3);
+  const piccole = PICCOLE.map((slug) => ({ slug, articoli: rubrica(slug, 3) })).filter((p) => p.articoli.length);
   const aziende = tutti.filter((a) => a.sponsor).slice(0, 4);
-  const resto = prendi(senzaSponsor(tutti), 12);
 
   return (
     <div className="pagina">
@@ -77,7 +79,7 @@ export default function HomePage() {
         {circuiti.riscaldamento && <Caldo {...circuiti.riscaldamento} />}
         {circuiti.acqua && <Acqua {...circuiti.acqua} />}
         <div className="gemelli">
-          {["aria", "elettrico", "altro"].map(
+          {GEMELLI.map(
             (id) => circuiti[id] && <Gemello key={id} {...circuiti[id]} />,
           )}
         </div>
@@ -89,11 +91,10 @@ export default function HomePage() {
         <section className="sezione" aria-labelledby="efficienza">
           <CapoRubrica slug="efficienza-energetica" id="efficienza" />
           <div className="ritratti">
-            {efficienza.slice(0, 4).map((a) => (
+            {efficienza.map((a) => (
               <Voce key={a.slug} article={a} forma="colonna" testo={false} sizes="(max-width:760px) 45vw, 280px" />
             ))}
           </div>
-          <Brevi articoli={efficienza.slice(4)} testo />
         </section>
       )}
 
@@ -111,30 +112,40 @@ export default function HomePage() {
         </section>
       )}
 
-      {materiali.length > 0 && (
-        <section className="sezione" aria-labelledby="materiali">
-          <CapoRubrica slug="materiali-da-costruzione" id="materiali" />
-          <div className="banco">
-            {materiali.slice(0, 3).map((a, i) => (
-              <Voce
-                key={a.slug}
-                article={a}
-                forma={i ? "colonna" : "forte"}
-                testo={!i}
-                sizes={i ? "(max-width:760px) 112px, 290px" : "(max-width:760px) 100vw, 590px"}
-              />
-            ))}
-          </div>
-          <Brevi articoli={materiali.slice(3)} />
-        </section>
-      )}
-
-      {normative.length > 0 && (
-        <section className="sezione" aria-labelledby="normative">
-          <CapoRubrica slug="normative" id="normative" />
-          <Normative articoli={normative} />
-        </section>
-      )}
+      {/* Materiali e normative stanno sulla stessa riga: due colonne larghe e una stretta. */}
+      <div className="affiancate">
+        {materiali.length > 0 && (
+          <section aria-labelledby="materiali">
+            <CapoRubrica slug="materiali-da-costruzione" id="materiali" />
+            <div className="banco">
+              {materiali.map((a, i) => (
+                <Voce
+                  key={a.slug}
+                  article={a}
+                  forma={i ? "colonna" : "forte"}
+                  sizes={i ? "(max-width:760px) 100vw, 290px" : "(max-width:760px) 100vw, 480px"}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+        {normative.length > 0 && (
+          <section aria-labelledby="normative">
+            <CapoRubrica slug="normative" id="normative" />
+            <div className="avvisi">
+              {normative.map((a, i) => (
+                <Voce
+                  key={a.slug}
+                  article={a}
+                  forma={i ? "breve" : "colonna"}
+                  testo={!i}
+                  sizes="(max-width:760px) 100vw, 360px"
+                />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
 
       {aziende.length > 0 && (
         <section className="fascia fascia-chiara" aria-labelledby="aziende">
@@ -178,19 +189,6 @@ export default function HomePage() {
           </div>
         </div>
       </div>
-
-      {resto.length > 0 && (
-        <section className="registro" aria-labelledby="registro">
-          <h2 id="registro">Altri articoli</h2>
-          <ul>
-            {resto.map((a) => (
-              <li key={a.slug}>
-                <Link href={`/${a.category}/${a.slug}`}>{a.title}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   );
 }
@@ -238,18 +236,6 @@ function CapoRubrica({ slug, id }: { slug: string; id: string }) {
   );
 }
 
-/** Riga di brevi in fondo a una sezione. */
-function Brevi({ articoli, testo = false }: { articoli: Article[]; testo?: boolean }) {
-  if (!articoli.length) return null;
-  return (
-    <div className={`brevi brevi-${articoli.length}`}>
-      {articoli.map((a) => (
-        <Voce key={a.slug} article={a} forma="breve" testo={testo} />
-      ))}
-    </div>
-  );
-}
-
 type Gruppo = { nome: string; articoli: Article[] };
 
 /** Riscaldamento: il pezzo forte a sinistra, gli altri a fianco con la foto. */
@@ -291,40 +277,14 @@ function Acqua({ nome, articoli }: Gruppo) {
   );
 }
 
-/** Aria ed elettrico: due metà uguali, foto larga sopra e il resto sotto. */
+/** Aria ed elettrico: due metà uguali, foto larga sopra e il secondo pezzo sotto. */
 function Gemello({ nome, articoli }: Gruppo) {
-  const [primo, secondo, ...altri] = articoli;
+  const [primo, secondo] = articoli;
   return (
     <div className="gemello">
       <h3 className="circuito-nome">{nome}</h3>
       <Voce article={primo} forma="forte" livello="h4" sizes="(max-width:760px) 100vw, 580px" />
       {secondo && <Voce article={secondo} livello="h4" testo={false} sizes="(max-width:760px) 112px, 190px" />}
-      {altri.map((a) => (
-        <Voce key={a.slug} article={a} forma="breve" testo={false} livello="h4" />
-      ))}
-    </div>
-  );
-}
-
-/** Normative: una notizia con la foto larga e quattro con l'illustrazione. */
-function Normative({ articoli }: { articoli: Article[] }) {
-  const primo = articoli.find((a) => haFoto(a) && !fotoElenco(a)!.ritaglio) ?? articoli[0];
-  const altri = articoli.filter((a) => a !== primo);
-  const poche = altri.filter(haFoto).length <= 2;
-  return (
-    <div className="normative">
-      <Voce article={primo} forma="forte" sizes="(max-width:760px) 100vw, 490px" />
-      <div className={poche ? "tavole tavole-larghe" : "tavole"}>
-        {altri.map((a) => (
-          <Voce
-            key={a.slug}
-            article={a}
-            forma={haFoto(a) && poche ? "colonna" : "riga"}
-            testo={!haFoto(a) || poche}
-            sizes={poche ? "(max-width:760px) 96px, 330px" : "130px"}
-          />
-        ))}
-      </div>
     </div>
   );
 }
