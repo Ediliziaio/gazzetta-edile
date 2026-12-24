@@ -1,28 +1,38 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
+import { Tubo } from "@/components/Tubo";
 
 export default function NotFound() {
   return (
-    <div className="container-ge py-20 text-center">
-      <p className="kicker">Errore 404</p>
-      <h1 className="mt-2 font-head text-4xl font-bold text-charcoal">Pagina non trovata</h1>
-      <p className="mx-auto mt-3 max-w-md text-muted">
-        La pagina che cerchi non esiste o è stata spostata. Prova a ripartire dalle rubriche.
-      </p>
-      <div className="mt-6 flex flex-wrap justify-center gap-2">
-        {CATEGORIES.map((c) => (
-          <Link
-            key={c.slug}
-            href={`/${c.slug}`}
-            className="rounded-sm border border-line px-3 py-1.5 text-sm text-ink-soft hover:border-bordeaux hover:text-bordeaux"
-          >
-            {c.name}
-          </Link>
-        ))}
+    <div className="pagina">
+      <div className="quadro servizio">
+        <div className="corpo">
+          <Tubo bordo />
+          <header className="intestazione">
+            <p>Errore 404</p>
+            <h1>Pagina non trovata</h1>
+            <p>La pagina che cerchi non esiste o è stata spostata. Prova a ripartire dalle rubriche.</p>
+          </header>
+          <p>
+            <Link href="/" className="tasto">
+              Torna alla home
+            </Link>
+          </p>
+        </div>
+        <div className="lato">
+          <Tubo verso="esce" bordo />
+          <nav aria-label="Rubriche" className="rimandi">
+            <p className="rimandi-nome">Rubriche</p>
+            <ul>
+              {CATEGORIES.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/${c.slug}`}>{c.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
-      <Link href="/" className="mt-8 inline-block rounded-sm bg-charcoal px-5 py-2.5 text-sm font-semibold text-white hover:bg-bordeaux">
-        Torna alla home
-      </Link>
     </div>
   );
 }

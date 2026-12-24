@@ -1,16 +1,18 @@
 import type { Article } from "@/lib/content";
-import { ArticleCard } from "./ArticleCard";
+import { haFoto } from "@/lib/impaginazione";
+import { Voce } from "./Voce";
+import { Attacco, Tubo } from "./Tubo";
 
 export function RelatedArticles({ articles }: { articles: Article[] }) {
   if (!articles.length) return null;
+  const foto = articles.every(haFoto); // tutte o nessuna
   return (
-    <section className="mt-14" aria-labelledby="related-title">
-      <h2 id="related-title" className="mb-5 border-b-2 border-bordeaux pb-2 font-head text-xl font-bold text-charcoal">
-        Articoli correlati
-      </h2>
-      <div className="grid gap-6 sm:grid-cols-3">
+    <section className="correlati" aria-labelledby="related-title">
+      <Tubo />
+      <Attacco id="related-title">Articoli correlati</Attacco>
+      <div className="terne">
         {articles.map((a) => (
-          <ArticleCard key={a.slug} article={a} variant="feature" />
+          <Voce key={a.slug} article={a} forma="colonna" foto={foto} rubrica sizes="(max-width:760px) 40vw, 370px" />
         ))}
       </div>
     </section>

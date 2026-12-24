@@ -62,7 +62,7 @@ function Sezioni({ voci }: { voci: Sezione[] }) {
     const Elenco = passaggi ? "ol" : "ul";
     return (
       <section key={titolo}>
-        <h2 className="font-head font-bold">{titolo}</h2>
+        <h2>{titolo}</h2>
         {testo?.map((t) => <p key={t}>{t}</p>)}
         {elenco && <Elenco>{elenco.map((v) => <li key={v}>{v}</li>)}</Elenco>}
       </section>
@@ -72,17 +72,17 @@ function Sezioni({ voci }: { voci: Sezione[] }) {
 
 export default function PaginaAutore() {
   return (
-    <div className="da" style={{ "--ma-colore": "#9c1b2e" } as CSSProperties}>
+    <div className="da" style={{ "--ma-colore": "var(--ritorno)" } as CSSProperties}>
       <p className="da-intro">{INTRO}</p>
       <a className="da-salta" href="#candidatura">Vai al modulo</a>
       <Sezioni voci={PRIMA} />
-      <h2 className="font-head font-bold">Invia la candidatura</h2>
+      <h2>Invia la candidatura</h2>
       <ModuloAutore
         formId="bdcddb09-362c-46a3-89c6-fe779b734c18"
         argomenti={["Riscaldamento e pompe di calore","Climatizzazione e ventilazione","Impianto elettrico e domotica","Impianto idrico","Manutenzione e controlli"]}
         esempio="Es. Pompa di calore con i vecchi termosifoni: quando funziona davvero e quali temperature di mandata misurare prima."
         privacyHref="/privacy"
-        colore="#9c1b2e"
+        colore="var(--mandata)"
       />
       <Sezioni voci={DOPO} />
     </div>

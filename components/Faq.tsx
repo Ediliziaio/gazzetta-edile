@@ -20,24 +20,15 @@ export function Faq({ items }: { items: FaqType[] }) {
   };
 
   return (
-    <section className="mt-12" aria-labelledby="faq-title">
+    <section className="domande" aria-labelledby="faq-title">
       <JsonLd data={schema} />
-      <h2 id="faq-title" className="font-head text-2xl font-bold text-charcoal">
-        Domande frequenti
-      </h2>
-      <div className="mt-4 divide-y divide-line border-y border-line">
-        {items.map((f, i) => (
-          <details key={i} className="group py-4">
-            <summary className="flex cursor-pointer items-center justify-between gap-3 font-head text-lg font-semibold text-charcoal marker:content-['']">
-              {f.q}
-              <span className="text-bordeaux transition-transform group-open:rotate-45" aria-hidden>
-                +
-              </span>
-            </summary>
-            <p className="mt-2 text-ink-soft">{renderInline(f.a)}</p>
-          </details>
-        ))}
-      </div>
+      <h2 id="faq-title">Domande frequenti</h2>
+      {items.map((f, i) => (
+        <details key={i}>
+          <summary>{f.q}</summary>
+          <p>{renderInline(f.a)}</p>
+        </details>
+      ))}
     </section>
   );
 }

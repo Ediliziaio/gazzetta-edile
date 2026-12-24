@@ -82,18 +82,18 @@ export function ContactForm(){
   useEffect(()=>{if(ref.current) return collega(ref.current)},[]);
   return <div className="richiesta-testata">
     <style>{`
-.richiesta-testata{max-width:680px;margin:20px auto;color:#17283a;font:16px/1.5 system-ui,sans-serif}
-.richiesta-testata form{display:grid;gap:16px;border:1px solid #d5dce2;border-top:4px solid #782039;border-radius:8px;padding:clamp(14px,3vw,26px);background:white;min-width:0}
-.richiesta-testata fieldset{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;padding:0;border:0;margin:0}
-.richiesta-testata label{display:block;font:600 15px/1.45 system-ui,sans-serif;color:#17283a;min-width:0}
-.richiesta-testata :is(input:not([type=checkbox]),textarea,select){display:block;font:400 16px/1.45 system-ui,sans-serif;border:1px solid #8797a6;border-radius:5px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:10px;background:white;color:#17283a;margin-top:5px}
-.richiesta-testata :focus-visible{outline:3px solid #782039;outline-offset:2px}
-.richiesta-testata button[type=submit],.richiesta-testata a.autore{background:#782039;color:white;padding:13px 18px;font-weight:650;border-radius:5px;cursor:pointer;text-align:center;border:0}
-.richiesta-testata a,.richiesta-testata button[type=button]{color:#782039;text-decoration:underline;cursor:pointer;font:inherit}
+.richiesta-testata{font-size:16px;line-height:1.5}
+.richiesta-testata form,.richiesta-testata fieldset{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;padding:0;border:0;margin:0}
+.richiesta-testata label{display:block;font-weight:600;font-size:15px;line-height:1.45;min-width:0}
+.richiesta-testata :is(input:not([type=checkbox]),textarea,select){display:block;font:inherit;font-weight:400;font-size:16px;border:1px solid #7C848F;border-radius:0;width:100%;min-width:0;max-width:100%;padding:10px 12px;background:white;color:var(--inchiostro);margin-top:5px}
+.richiesta-testata input[type=checkbox]{width:18px;height:18px;margin-right:6px;vertical-align:-3px;accent-color:var(--mandata)}
+.richiesta-testata button[type=submit],.richiesta-testata a.autore{justify-self:start;background:var(--mandata);color:white;min-height:46px;padding:11px 22px;font-weight:650;cursor:pointer;text-align:center;text-decoration:none;border:0}
+.richiesta-testata :is(button[type=submit],a.autore):hover{background:var(--mandata-scura)}
+.richiesta-testata a:not(.autore),.richiesta-testata button[type=button]{color:var(--ritorno);text-decoration:underline;cursor:pointer;font:inherit}
 .richiesta-testata button[type=button]{background:none;border:0;padding:0}
-.richiesta-testata small{display:block;font:400 14px/1.5 system-ui,sans-serif}
-.richiesta-testata [role=alert]{color:#a41616}
-.richiesta-testata [role=status]{background:#e8f6ec;padding:20px}
+.richiesta-testata small{display:block;font-weight:400;font-size:14px}
+.richiesta-testata [role=alert]{color:var(--mandata-scura);font-weight:600}
+.richiesta-testata [role=status]{background:var(--fondo);padding:20px}
 .richiesta-testata [hidden]{display:none!important}
 `}</style>
     <form ref={ref} method="post" aria-label="Scrivi alla testata">

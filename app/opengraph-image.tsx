@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SITE } from "@/lib/site";
 
@@ -7,7 +9,18 @@ export const contentType = "image/png";
 
 // Immagine OG di default (home, rubriche, pagine di servizio).
 // Gli articoli usano la propria cover come OG.
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const fraunces = await readFile(join(process.cwd(), "app/fonts/Fraunces-800.woff"));
+  const curva = (r: number, spazio: number, colore: string) => ({
+    position: "absolute" as const,
+    left: -40,
+    top: 392 + spazio,
+    width: 1080 - spazio,
+    height: 400,
+    borderTop: `12px solid ${colore}`,
+    borderRight: `12px solid ${colore}`,
+    borderTopRightRadius: r,
+  });
   return new ImageResponse(
     (
       <div
@@ -16,61 +29,20 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: "#fbfaf7",
-          fontFamily: "Georgia, serif",
+          alignItems: "center",
+          background: "#fff",
           position: "relative",
+          fontFamily: "Fraunces",
+          color: "#17191E",
         }}
       >
-        <div style={{ height: 14, background: "#9c1b2e", width: "100%" }} />
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "0 90px",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 30,
-              letterSpacing: 8,
-              textTransform: "uppercase",
-              color: "#9c1b2e",
-              fontFamily: "Arial, sans-serif",
-              fontWeight: 700,
-            }}
-          >
-            Impianti della casa
-          </div>
-          <div style={{ display: "flex", alignItems: "baseline", marginTop: 18 }}>
-            <div style={{ fontSize: 128, fontWeight: 700, color: "#171512", letterSpacing: -2 }}>
-              Gazzetta
-            </div>
-            <div style={{ fontSize: 128, fontWeight: 700, color: "#9c1b2e", letterSpacing: -2, marginLeft: 24 }}>
-              Edile
-            </div>
-          </div>
-          <div style={{ fontSize: 34, color: "#4a463f", marginTop: 26, fontFamily: "Arial, sans-serif", maxWidth: 900 }}>
-            Ristrutturazioni · Serramenti · Efficienza energetica · Incentivi · Materiali · Impianti
-          </div>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "0 90px 46px",
-            fontSize: 26,
-            color: "#6f6a60",
-            fontFamily: "Arial, sans-serif",
-          }}
-        >
-          <span>www.gazzettaedile.it</span>
-          <span>Guide · dati · risposte pratiche</span>
-        </div>
+        <div style={{ fontSize: 168, letterSpacing: -7, marginTop: 88, lineHeight: 1 }}>{SITE.name}</div>
+        <div style={{ fontSize: 46, marginTop: 34, color: "#454B55" }}>{SITE.tagline}</div>
+        <div style={curva(70, 0, "#C23A1C")} />
+        <div style={curva(46, 24, "#1B5E8C")} />
+        <div style={{ position: "absolute", left: 90, bottom: 60, fontSize: 36 }}>www.gazzettaedile.it</div>
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: "Fraunces", data: fraunces, weight: 800 }] }
   );
 }

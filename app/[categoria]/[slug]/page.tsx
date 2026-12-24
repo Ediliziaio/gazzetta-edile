@@ -14,7 +14,11 @@ import { getAuthor } from "@/lib/authors";
 import { SITE, absoluteUrl } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { AnswerBox } from "@/components/AnswerBox";
-import { Toc } from "@/components/Toc";
+import { Indice } from "@/components/Indice";
+import { Data } from "@/components/Voce";
+import { Tubo } from "@/components/Tubo";
+import { haFoto } from "@/lib/impaginazione";
+import { misure } from "@/lib/misure";
 import { ArticleBody } from "@/components/ArticleBody";
 import { Faq } from "@/components/Faq";
 import { RelatedArticles } from "@/components/RelatedArticles";
@@ -121,12 +125,27 @@ export default async function ArticlePage({
     keywords: [a.keywordPrimary, ...a.keywordsSecondary].join(", "),
   };
 
-  return (
-    <article className="container-ge py-8">
-      <JsonLd data={articleSchema} />
+  // Le copertine col titolo dentro stanno nella colonna del testo, le foto a tutta larghezza.
+  const larga = haFoto(a);
+  const foto = (
+    <figure className="articolo-foto">
+      <Image
+        src={a.cover.src}
+        alt={a.cover.alt}
+        {...misure(a.cover.src)}
+        priority
+        sizes={larga ? "(max-width:960px) 100vw, 880px" : "(max-width:960px) 100vw, 660px"}
+      />
+      {a.cover.caption && <figcaption>{a.cover.caption}</figcaption>}
+    </figure>
+  );
 
-      <div className="mx-auto grid max-w-[1140px] gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="mx-auto w-full max-w-[720px]">
+  return (
+    <div className="pagina">
+      <JsonLd data={articleSchema} />
+      <article className="quadro articolo">
+        <div className="corpo">
+          <Tubo bordo />
           <Breadcrumbs
             items={[
               { name: "Home", href: "/" },
@@ -135,107 +154,83 @@ export default async function ArticlePage({
             ]}
           />
 
-          <header className="mt-4">
-            <p className="kicker">{cat.name}</p>
-            {a.sponsor && <p className="my-3 font-sans text-xs font-bold uppercase tracking-wide" role="note">Contenuto sponsorizzato · {a.sponsor}</p>}
-            <h1 className="mt-2 font-head text-3xl font-bold leading-tight text-charcoal sm:text-[2.6rem]">
-              {a.title}
-            </h1>
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-              <Link
-                href={`/autori/${author.id}`}
-                className="font-medium text-ink-soft underline-offset-2 hover:text-bordeaux hover:underline"
-                rel="author"
+          <header className="articolo-testa">
+            {a.sponsor && (
+              <p className="sponsor" role="note">
+                Contenuto sponsorizzato · {a.sponsor}
+              </p>
+            )}
+            <h1>{a.title}</h1>
+            <div className="firma">
+              <p>
+                <Link href={`/autori/${author.id}`} rel="author">
+                  {author.name}
+                </Link>
+                <span>{author.role}</span>
+                <Data article={a} />
+                {a.updatedAt !== a.publishedAt && <span>agg. {fmtDate(a.updatedAt)}</span>}
+                <span>{minutes} min di lettura</span>
+              </p>
+              {/* Aggiungi ai preferiti su Google: link diretto, senza script di Google */}
+              <a
+                className="gpref"
+                href="https://www.google.com/preferences/favorites?q=gazzettaedile.it"
+                target="_blank"
+                rel="noopener"
+                aria-label="Aggiungi Gazzetta Edile ai preferiti su Google"
               >
-                {author.name}
-              </Link>
-              <span aria-hidden>·</span>
-              <span>{author.role}</span>
-              <span aria-hidden>·</span>
-              <time dateTime={a.publishedAt}>{fmtDate(a.publishedAt)}</time>
-              {a.updatedAt !== a.publishedAt && (
-                <span className="italic">agg. {fmtDate(a.updatedAt)}</span>
-              )}
-              <span aria-hidden>·</span>
-              <span>{minutes} min di lettura</span>
-            </div>
-          </header>
-          {/* Aggiungi ai preferiti su Google: link diretto, senza script di Google */}
-          <div style={{ margin: "12px 0 20px" }}>
-            <a
-              className="gpref"
-              href="https://www.google.com/preferences/favorites?q=gazzettaedile.it"
-              target="_blank"
-              rel="noopener"
-              aria-label="Aggiungi Gazzetta Edile ai preferiti su Google"
-            >
               <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" focusable="false">
                 <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
                 <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
                 <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
                 <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
               </svg>
-              <span>Aggiungi ai preferiti su Google</span>
-            </a>
-          </div>
-
-          <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-sm bg-surface">
-            <Image
-              src={a.cover.src}
-              alt={a.cover.alt}
-              fill
-              priority
-              sizes="(max-width:768px) 100vw, 720px"
-              className="object-cover"
-            />
-          </div>
-
-          {a.cover.caption && <p className="mt-2 text-xs text-muted">{a.cover.caption}</p>}
-          <AnswerBox text={a.abstract} />
-          <Toc items={toc} />
-          <ArticleBody blocks={a.body} />
-
-          <div className="mt-8 border-t border-line pt-5">
-            <ShareButtons path={path} title={a.title} />
-          </div>
-
-          {/* Box autore — E-E-A-T */}
-          <div className="mt-8 flex gap-4 rounded-sm border border-line bg-surface p-5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-bordeaux text-lg font-bold text-white">
-              {author.name.charAt(0)}
+                <span>Aggiungi ai preferiti su Google</span>
+              </a>
             </div>
-            <div>
-              <Link
-                href={`/autori/${author.id}`}
-                className="font-head text-lg font-bold text-charcoal hover:text-bordeaux"
-                rel="author"
-              >
-                {author.name}
-              </Link>
-              <p className="text-xs uppercase tracking-wide text-bordeaux">{author.role}</p>
-              <p className="mt-1 text-sm text-muted">{author.bio}</p>
-              <Link
-                href={`/autori/${author.id}`}
-                className="mt-2 inline-block text-xs font-semibold uppercase tracking-widest text-bordeaux"
-              >
-                Tutti gli articoli →
-              </Link>
+          </header>
+
+          {larga && foto}
+          <div className="lettura">
+            <div className="lettura-inizio">
+              {!larga && foto}
+              <AnswerBox text={a.abstract} />
+            </div>
+            <div className="lettura-indice">
+              <Indice items={toc} />
+            </div>
+            <div className="lettura-testo">
+              <ArticleBody blocks={a.body} />
+              <ShareButtons path={path} title={a.title} />
+
+              {/* Box autore — E-E-A-T */}
+              <div className="autore">
+                <p className="autore-nome">
+                  <Link href={`/autori/${author.id}`} rel="author">
+                    {author.name}
+                  </Link>
+                  <span>{author.role}</span>
+                </p>
+                <p>{author.bio}</p>
+                <p className="tutti">
+                  <Link href={`/autori/${author.id}`}>Tutti gli articoli</Link>
+                </p>
+              </div>
+
+              <Faq items={a.faq} />
             </div>
           </div>
-
-          <Faq items={a.faq} />
-          <RelatedArticles articles={related} />
         </div>
 
-        <aside className="hidden lg:block">
-          <div className="sticky top-32 space-y-6">
+        <aside className="lato lato-segue">
+          <Tubo verso="esce" bordo />
+          <div>
             <AdSlot format="skyscraper" />
-            <p className="text-xs text-muted">
-              {SITE.name} — contenuti informativi. Verifica sempre normative e incentivi vigenti.
-            </p>
+            <p>{SITE.name} — contenuti informativi. Verifica sempre normative e incentivi vigenti.</p>
           </div>
         </aside>
-      </div>
-    </article>
+      </article>
+      <RelatedArticles articles={related} />
+    </div>
   );
 }

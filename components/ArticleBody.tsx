@@ -11,12 +11,12 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
   );
 
   return (
-    <div data-editorial-body className="prose-ge">
+    <div data-editorial-body className="prosa">
       {blocks.map((b, i) => (
         <div key={i}>
           {renderBlock(b)}
           {i === adAfter && (
-            <AdSlot format="rectangle" className="my-8" />
+            <AdSlot format="rectangle" />
           )}
         </div>
       ))}
@@ -50,15 +50,12 @@ function renderBlock(b: Block) {
       );
     case "table":
       return (
-        <div className="my-6 overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
+        <div className="tabella" tabIndex={0} role="region" aria-label={`Tabella: ${b.headers.join(", ")}`}>
+          <table>
             <thead>
               <tr>
                 {b.headers.map((h, i) => (
-                  <th
-                    key={i}
-                    className="border border-line bg-surface px-3 py-2 text-left font-semibold text-charcoal"
-                  >
+                  <th key={i} scope="col">
                     {h}
                   </th>
                 ))}
@@ -68,9 +65,7 @@ function renderBlock(b: Block) {
               {b.rows.map((row, ri) => (
                 <tr key={ri}>
                   {row.map((cell, ci) => (
-                    <td key={ci} className="border border-line px-3 py-2 text-ink-soft">
-                      {renderInline(cell)}
-                    </td>
+                    <td key={ci}>{renderInline(cell)}</td>
                   ))}
                 </tr>
               ))}
@@ -80,16 +75,16 @@ function renderBlock(b: Block) {
       );
     case "callout":
       return (
-        <div className="my-6 rounded-sm border border-line bg-surface p-4">
-          {b.title && <p className="mb-1 font-semibold text-charcoal">{b.title}</p>}
-          <p className="text-ink-soft">{renderInline(b.text)}</p>
+        <div className="nota">
+          {b.title && <p className="nota-titolo">{b.title}</p>}
+          <p>{renderInline(b.text)}</p>
         </div>
       );
     case "quote":
       return (
-        <blockquote className="my-6 border-l-4 border-bordeaux pl-4 text-lg italic text-charcoal">
+        <blockquote>
           {renderInline(b.text)}
-          {b.cite && <cite className="mt-1 block text-sm not-italic text-muted">— {b.cite}</cite>}
+          {b.cite && <cite>— {b.cite}</cite>}
         </blockquote>
       );
   }

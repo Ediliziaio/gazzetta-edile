@@ -4,8 +4,9 @@ import Link from "next/link";
 import { AUTHORS, getAuthor } from "@/lib/authors";
 import { getArticlesByAuthor } from "@/lib/content";
 import { absoluteUrl, SITE } from "@/lib/site";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ArticleCard } from "@/components/ArticleCard";
+import { PageShell } from "@/components/PageShell";
+import { Attacco, Tubo } from "@/components/Tubo";
+import { Voce } from "@/components/Voce";
 import { JsonLd } from "@/components/JsonLd";
 
 export const dynamicParams = false;
@@ -58,58 +59,48 @@ export default async function AutorePage({
   };
 
   return (
-    <div className="container-ge py-8">
+    <>
       <JsonLd data={personSchema} />
-      <div className="mx-auto max-w-[900px]">
-        <Breadcrumbs
-          items={[
-            { name: "Home", href: "/" },
-            { name: "Redazione", href: "/redazione" },
-            { name: author.name, href: `/autori/${author.id}` },
-          ]}
-        />
-
-        <header className="mt-4 flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-center">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-bordeaux text-2xl font-bold text-white">
-            {author.name.charAt(0)}
-          </div>
-          <div>
-            <h1 className="font-head text-3xl font-bold text-charcoal">{author.name}</h1>
-            <p className="mt-1 text-xs uppercase tracking-wide text-bordeaux">{author.role}</p>
-            <p className="mt-2 max-w-2xl text-muted">{author.bio}</p>
-          </div>
-        </header>
-
+      <PageShell
+        title={author.name}
+        path={`/autori/${author.id}`}
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Redazione", href: "/redazione" },
+          { name: author.name, href: `/autori/${author.id}` },
+        ]}
+      >
+        <p className="autore-ruolo">{author.role}</p>
+        <p>{author.bio}</p>
         {author.id === "armando-rossi" && (
-          <section className="mt-8 max-w-2xl">
-            <h2 className="font-head text-2xl font-bold">Come leggere il caso del cappotto termico</h2>
-            <p className="mt-3">Prima di aprire la <Link className="underline" href="/materiali-da-costruzione/cappotto-termico-difettoso">guida sul cappotto difettoso</Link>, ricostruisci tre momenti del lavoro. Quale finitura era prevista nel capitolato? Che cosa è stato consegnato? Quando hai notato il primo segno sulla facciata?</p>
-            <p className="mt-3">Abbina una foto datata a ogni zona e conserva il riferimento al documento che descrive la lavorazione. Una macchia visibile e la sua possibile causa sono due informazioni da tenere separate.</p>
-          </section>
+          <>
+            <h2>Come leggere il caso del cappotto termico</h2>
+            <p>Prima di aprire la <Link href="/materiali-da-costruzione/cappotto-termico-difettoso">guida sul cappotto difettoso</Link>, ricostruisci tre momenti del lavoro. Quale finitura era prevista nel capitolato? Che cosa è stato consegnato? Quando hai notato il primo segno sulla facciata?</p>
+            <p>Abbina una foto datata a ogni zona e conserva il riferimento al documento che descrive la lavorazione. Una macchia visibile e la sua possibile causa sono due informazioni da tenere separate.</p>
+          </>
         )}
-        <section className="mt-8">
-          <h2 className="section-flag mb-5 text-[1.3rem]">
+      </PageShell>
+
+      <div className="pagina">
+        <section className="gruppo">
+          <Tubo />
+          <Attacco>
             Articoli di {author.id === "armando-rossi" ? author.name : author.name.split(" ")[0]}
-          </h2>
+          </Attacco>
           {articles.length ? (
-            <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
+            <div className="registro">
               {articles.map((a) => (
-                <ArticleCard key={a.slug} article={a} variant="feature" />
+                <Voce key={a.slug} article={a} rubrica sizes="(max-width:760px) 40vw, 300px" />
               ))}
             </div>
           ) : (
-            <p className="text-muted">Nessun articolo pubblicato al momento.</p>
+            <p>Nessun articolo pubblicato al momento.</p>
           )}
         </section>
-
-        <p className="mt-10 text-sm text-muted">
-          Torna alla{" "}
-          <Link href="/redazione" className="text-bordeaux underline underline-offset-2">
-            redazione di {SITE.name}
-          </Link>
-          .
+        <p className="ritorna">
+          Torna alla <Link href="/redazione">redazione di {SITE.name}</Link>.
         </p>
       </div>
-    </div>
+    </>
   );
 }

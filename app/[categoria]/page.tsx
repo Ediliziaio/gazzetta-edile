@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CATEGORIES, CATEGORY_SLUGS, getCategory } from "@/lib/categories";
-import { getArticlesByCategory } from "@/lib/content";
-import { ArticleCard } from "@/components/ArticleCard";
+import { getArticlesByCategory, readingMinutes, type Article } from "@/lib/content";
+import Image from "next/image";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { AdSlot } from "@/components/AdSlot";
+import { Attacco, Tubo } from "@/components/Tubo";
+import { Data, Sponsor, Voce } from "@/components/Voce";
+import { CAMPO, haFoto, perCircuito } from "@/lib/impaginazione";
 
 export const dynamicParams = false;
 
@@ -38,51 +42,113 @@ export default async function CategoryPage({
   if (!cat) notFound();
 
   const articles = getArticlesByCategory(cat.slug);
-  const [lead, ...rest] = articles;
+  // Apre il pezzo più recente che non è a pagamento; gli altri restano in ordine di data.
+  const lead = articles.find((a) => !a.sponsor) ?? articles[0];
+  const rest = articles.filter((a) => a !== lead);
+  const secondi = rest.slice(0, 3);
+  const altri = rest.slice(3);
+  // Le tre voci in fila hanno tutte la foto o nessuna: niente colonne con un buco.
+  const conFoto = secondi.every(haFoto);
+  // Nella rubrica del campo l'elenco lungo è diviso per circuito, altrove è unico.
+  const gruppi =
+    cat.slug === CAMPO
+      ? perCircuito(altri)
+      : altri.length
+        ? [{ id: "altri", nome: `Altri articoli: ${cat.name}`, articoli: altri }]
+        : [];
 
   return (
-    <div className="container-ge py-8">
+    <div className="pagina">
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: cat.name, href: `/${cat.slug}` }]} />
 
-      <header className="mt-4 border-b border-line pb-6">
-        <p className="kicker">Rubrica</p>
-        <h1 className="mt-1 font-head text-3xl font-bold text-charcoal sm:text-4xl">{cat.name}</h1>
-        <p className="mt-3 max-w-2xl text-muted">{cat.description}</p>
+      <header className="intestazione intestazione-rubrica">
+        <h1>{cat.name}</h1>
+        <p>{cat.description}</p>
       </header>
 
-      {articles.length === 0 ? (
-        <p className="mt-10 text-muted">Presto nuovi articoli in questa rubrica.</p>
-      ) : (
-        <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_320px]">
-          <div className="min-w-0">
-            {lead && (
-              <div className="mb-8 border-b border-line pb-8">
-                <ArticleCard article={lead} variant="hero" priority />
-              </div>
-            )}
-            <div className="grid gap-6 sm:grid-cols-2">
-              {rest.map((a) => (
-                <ArticleCard key={a.slug} article={a} variant="feature" />
-              ))}
-            </div>
-          </div>
-          <aside className="space-y-8">
-            <AdSlot format="rectangle" />
-            <div className="rounded-sm border border-line bg-charcoal p-5 text-white">
-              <h2 className="font-head text-lg font-bold">Altre rubriche</h2>
-              <ul className="mt-3 space-y-2 text-sm">
-                {CATEGORIES.filter((c) => c.slug !== cat.slug).map((c) => (
-                  <li key={c.slug}>
-                    <a href={`/${c.slug}`} className="text-white/80 hover:text-white">
-                      {c.name}
-                    </a>
+      <div className="quadro">
+        <div className="corpo">
+          <Tubo bordo />
+          {lead ? (
+            <>
+              <Capofila article={lead} />
+              {secondi.length > 0 && (
+                <div className="terne">
+                  {secondi.map((a) => (
+                    <Voce key={a.slug} article={a} forma="colonna" foto={conFoto} livello="h2" sizes="(max-width:760px) 40vw, 270px" />
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <p>Presto nuovi articoli in questa rubrica.</p>
+          )}
+        </div>
+        <aside className="lato">
+          <Tubo verso="esce" bordo />
+          <AdSlot format="rectangle" />
+          {gruppi.length > 1 && (
+            <nav aria-label="Articoli per circuito" className="rimandi">
+              <p className="rimandi-nome">{cat.name} per circuito</p>
+              <ul>
+                {gruppi.map((g) => (
+                  <li key={g.id}>
+                    <a href={`#${g.id}`}>{g.nome}</a>
                   </li>
                 ))}
               </ul>
-            </div>
-          </aside>
-        </div>
-      )}
+            </nav>
+          )}
+          <nav aria-labelledby="altre" className="rimandi">
+            <h2 id="altre" className="rimandi-nome">Altre rubriche</h2>
+            <ul>
+              {CATEGORIES.filter((c) => c.slug !== cat.slug).map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/${c.slug}`}>{c.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      </div>
+
+      {gruppi.map((g) => (
+        <section key={g.id} id={g.id} className="gruppo">
+          <Tubo />
+          <Attacco>{g.nome}</Attacco>
+          <div className="registro">
+            {g.articoli.map((a) => (
+              <Voce key={a.slug} article={a} sizes="(max-width:760px) 40vw, 300px" />
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
+  );
+}
+
+function Capofila({ article: a }: { article: Article }) {
+  return (
+    <article className="capofila">
+      <Sponsor article={a} />
+      <h2>
+        <Link href={`/${a.category}/${a.slug}`}>{a.title}</Link>
+      </h2>
+      {haFoto(a) && (
+        <figure>
+          <div className="apertura-foto">
+            <Image src={a.cover.src} alt={a.cover.alt} fill priority sizes="(max-width:760px) 100vw, 560px" />
+          </div>
+          {a.cover.caption && <figcaption>{a.cover.caption}</figcaption>}
+        </figure>
+      )}
+      <div>
+        <p className="capofila-testo">{a.abstract}</p>
+        <p className="voce-dati">
+          <Data article={a} />
+          <span>{readingMinutes(a)} min di lettura</span>
+        </p>
+      </div>
+    </article>
   );
 }

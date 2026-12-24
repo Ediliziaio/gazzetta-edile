@@ -39,23 +39,21 @@ export function CookieBanner() {
     <div
       role="dialog"
       aria-label="Preferenze cookie"
-      className="fixed inset-x-0 bottom-0 z-[60] border-t-2 border-bordeaux bg-paper shadow-[0_-8px_24px_rgba(0,0,0,0.12)]"
+      className="avviso"
     >
-      <div className="container-ge flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-3xl text-sm leading-relaxed text-ink-soft">
+      <div className="pagina avviso-riga">
+        <p>
           Usiamo cookie tecnici necessari al funzionamento del sito e, solo con il tuo consenso,
           cookie di statistica e marketing per capire come viene letta la testata. Puoi accettare
           o proseguire con i soli cookie necessari. Dettagli nella{" "}
-          <Link href="/cookie-policy" className="text-bordeaux underline underline-offset-2">
-            cookie policy
-          </Link>
+          <Link href="/cookie-policy">cookie policy</Link>
           .
         </p>
-        <div className="flex shrink-0 gap-2.5">
-          <button onClick={() => choose("denied")} className="btn btn-ghost">
+        <div className="avviso-tasti">
+          <button onClick={() => choose("denied")} className="tasto tasto-vuoto">
             Solo necessari
           </button>
-          <button onClick={() => choose("granted")} className="btn btn-primary">
+          <button onClick={() => choose("granted")} className="tasto">
             Accetta
           </button>
         </div>

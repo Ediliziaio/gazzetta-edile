@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Libre_Franklin } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -9,19 +9,23 @@ import { CookieBanner } from "@/components/CookieBanner";
 import { SalvaCampagna } from "@/components/SalvaCampagna";
 import { SITE, baseUrl, absoluteUrl } from "@/lib/site";
 
-// Display: Fraunces — serif Didone ad alto contrasto, in armonia col logo.
-const display = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-serif-head",
+// Titoli e testata: Fraunces, con l'asse ottico che segue il corpo del carattere.
+const display = localFont({
+  src: "./fonts/Fraunces-latin-opsz.woff2",
+  weight: "100 900",
+  variable: "--font-fraunces",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-// Corpo/UI: Libre Franklin — grottesco editoriale da quotidiano.
-const sans = Libre_Franklin({
-  subsets: ["latin"],
-  variable: "--font-sans-ui",
+// Testo e servizio: Libre Franklin, il grottesco da quotidiano.
+const sans = localFont({
+  src: "./fonts/LibreFranklin-latin.woff2",
+  weight: "100 900",
+  variable: "--font-franklin",
   display: "swap",
+  preload: false,
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
@@ -106,7 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={[orgSchema, siteSchema]} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[60] focus:rounded focus:bg-charcoal focus:px-3 focus:py-2 focus:text-white"
+          className="salta"
         >
           Vai al contenuto
         </a>

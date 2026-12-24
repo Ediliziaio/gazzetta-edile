@@ -18,8 +18,8 @@ export default function Contatti() {
       </p>
 
       {/* Modulo di contatto: l'invio arriva al CRM di Edilizia in Cloud. */}
-      <div className="not-prose mt-6 rounded-sm border border-line bg-surface p-6">
-        <p className="mb-4 font-head text-lg font-bold text-charcoal">Modulo di contatto</p>
+      <div className="modulo">
+        <p className="modulo-nome">Modulo di contatto</p>
         <ContactForm />
       </div>
     </PageShell>

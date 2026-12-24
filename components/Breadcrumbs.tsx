@@ -22,17 +22,15 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <>
       <JsonLd data={schema} />
-      <nav aria-label="Breadcrumb" className="text-xs text-muted">
-        <ol className="flex flex-wrap items-center gap-1.5">
+      <nav aria-label="Breadcrumb" className="briciole">
+        <ol>
           {items.map((c, i) => (
-            <li key={c.href} className="flex items-center gap-1.5">
-              {i > 0 && <span aria-hidden className="text-line-strong">/</span>}
+            <li key={c.href}>
+              {i > 0 && <span aria-hidden>/</span>}
               {i < items.length - 1 ? (
-                <Link href={c.href} className="link-hover">
-                  {c.name}
-                </Link>
+                <Link href={c.href}>{c.name}</Link>
               ) : (
-                <span className="text-ink-soft">{c.name}</span>
+                <span aria-current="page">{c.name}</span>
               )}
             </li>
           ))}

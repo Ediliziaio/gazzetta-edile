@@ -1,0 +1,4 @@
+Caratteri ospitati nel repository, licenza SIL OFL 1.1 (testi accanto), solo sottoinsieme latin.
+- Fraunces-latin-opsz.woff2: @fontsource-variable/fraunces 5.3.2, assi opsz e wght. Testata e titoli.
+- LibreFranklin-latin.woff2: @fontsource-variable/libre-franklin 5.3.1, asse wght. Testo e servizio.
+- Fraunces-800.woff: @fontsource/fraunces, usato solo in compilazione per l'immagine social (app/opengraph-image.tsx).

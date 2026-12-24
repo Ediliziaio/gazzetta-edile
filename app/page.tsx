@@ -1,132 +1,205 @@
 import Link from "next/link";
-import { ArticleCard } from "@/components/ArticleCard";
+import Image from "next/image";
 import { AdSlot } from "@/components/AdSlot";
-import { CATEGORIES } from "@/lib/categories";
-import { getAllArticles, getArticlesByCategory, getFeatured } from "@/lib/content";
+import { Attacco, Tubo } from "@/components/Tubo";
+import { Data, Voce } from "@/components/Voce";
+import { getCategory } from "@/lib/categories";
+import { getAllArticles, getArticlesByCategory, readingMinutes, type Article } from "@/lib/content";
+import { CAMPO, distributore, getApertura, haFoto, perCircuito } from "@/lib/impaginazione";
+
+/** Accanto agli impianti stanno gli incentivi; poi le altre rubriche, a coppie (larga e stretta). */
+const ACCANTO = "incentivi-e-bonus";
+const COPPIE = [
+  ["efficienza-energetica", "serramenti-e-infissi"],
+  ["materiali-da-costruzione", "normative"],
+];
+const BREVI = ["tecnologie-e-innovazione", "ristrutturazioni"];
 
 export default function HomePage() {
-  const all = getAllArticles();
-  const featured = getFeatured(5);
-  const hero = featured[0];
-  const secondary = featured.slice(1, 4);
-  const mostRead = all.slice(0, 5);
-  const activeSilos = CATEGORIES.map((c) => ({
-    category: c,
-    articles: getArticlesByCategory(c.slug),
-  })).filter((s) => s.articles.length > 0);
+  const tutti = getAllArticles();
+  const campo = getArticlesByCategory(CAMPO);
+  const { segna, prendi } = distributore();
+
+  const apertura = getApertura();
+  segna(apertura);
+  const secondi = prendi(campo.filter((a) => !a.sponsor && haFoto(a)), 2);
+  const terzi = prendi(campo.filter((a) => !a.sponsor), 2);
+  const appena = prendi(tutti.filter((a) => !a.sponsor), 7);
+  const circuiti = perCircuito(prendi(campo));
 
   return (
-    <>
-      {/* Leaderboard */}
-      <div className="border-b border-line bg-surface/50 py-3">
-        <AdSlot format="leaderboard" />
-      </div>
+    <div className="pagina">
+      <h1 className="motto">Impianti della casa: pompe di calore, caldaie, climatizzazione</h1>
 
-      <div className="container-ge py-8">
-        <header className="mb-8 max-w-3xl border-l-2 border-bordeaux pl-5">
-          <h1 className="font-serif text-2xl font-semibold leading-tight text-charcoal sm:text-3xl">
-            Impianti della casa: pompe di calore, caldaie, climatizzazione
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-charcoal/80 sm:text-base">
-            Gazzetta Edile si occupa degli impianti che scaldano, raffrescano e danno acqua calda alla casa:
-            pompe di calore, caldaie, climatizzatori, radiatori e pavimenti radianti. Spieghiamo come
-            funzionano, quanto costano, quali incentivi si possono usare e cosa chiedere all’installatore.
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-charcoal/80">
-            Scriviamo per chi deve scegliere o sostituire un impianto, per gli installatori e per i tecnici
-            che lo progettano. Per un intervento concreto, confronta sempre il preventivo con la scheda
-            tecnica dell’apparecchio proposto.
-          </p>
-        </header>
-
-        {/* Apertura */}
-        {hero && (
-          <section className="rise grid gap-8 pb-9 lg:grid-cols-[1.65fr_1fr]">
-            <ArticleCard article={hero} variant="hero" priority />
-            <div className="flex flex-col lg:border-l lg:border-line lg:pl-8">
-              <p className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-bordeaux">
-                In primo piano
-              </p>
-              <div className="flex flex-col divide-y divide-line">
-                {secondary.map((a) => (
-                  <ArticleCard key={a.slug} article={a} variant="row" />
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        <hr className="rule-double" />
-
-        <div className="mt-9 grid gap-12 lg:grid-cols-[1fr_330px]">
-          <div className="min-w-0">
-            {activeSilos.map(({ category, articles }, idx) => (
-              <section key={category.slug} className={idx > 0 ? "mt-14" : ""}>
-                <div className="mb-6 flex items-end justify-between gap-4 border-b-2 border-charcoal pb-3">
-                  <Link href={`/${category.slug}`} className="section-flag hover:text-bordeaux">
-                    {category.name}
-                  </Link>
-                  <Link
-                    href={`/${category.slug}`}
-                    className="whitespace-nowrap text-[0.72rem] font-bold uppercase tracking-[0.14em] text-bordeaux hover:text-bordeaux-dark"
-                  >
-                    Tutti gli articoli →
-                  </Link>
-                </div>
-                <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
-                  {articles.slice(0, 4).map((a) => (
-                    <ArticleCard key={a.slug} article={a} variant="feature" />
+      {apertura && (
+        <div className="quadro prima">
+          <div className="corpo">
+            <Tubo bordo />
+            <div className="centro">
+              <Apertura article={apertura} />
+              {terzi.length > 0 && (
+                <div className="terzi">
+                  {terzi.map((a) => (
+                    <Voce key={a.slug} article={a} testo={false} sizes="(max-width:760px) 112px, 104px" />
                   ))}
                 </div>
-                {idx === 0 && <AdSlot format="in-feed" className="mt-10" />}
-              </section>
-            ))}
+              )}
+            </div>
+            <div className="secondi">
+              {secondi.map((a) => (
+                <Voce key={a.slug} article={a} forma="colonna" sizes="(max-width:760px) 40vw, 250px" />
+              ))}
+            </div>
           </div>
-
-          {/* Sidebar */}
-          <aside className="space-y-9">
-            <div className="border border-line bg-paper">
-              <h2 className="section-flag border-b border-line px-5 py-4 text-[1.25rem]">Da leggere</h2>
-              <ol className="px-5 pb-2">
-                {mostRead.map((a, i) => (
-                  <li key={a.slug} className="flex gap-4 border-b border-line py-4 last:border-0">
-                    <span className="font-serif text-[2.2rem] font-semibold leading-none text-bordeaux/25">
-                      {i + 1}
-                    </span>
-                    <Link
-                      href={`/${a.category}/${a.slug}`}
-                      className="font-serif text-[1rem] font-semibold leading-snug text-charcoal transition-colors hover:text-bordeaux"
-                    >
-                      {a.title}
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-              <Link href="/impianti/acqua-calda-rubinetto-attesa-litri" className="block border-t border-line px-5 py-4 font-serif font-semibold text-bordeaux underline underline-offset-4 hover:text-charcoal">
-                Quanti litri scorrono prima che arrivi l’acqua calda? Calcolali in base al tempo di attesa
-              </Link>
-            </div>
-
-            <AdSlot format="rectangle" />
-
-            <div className="grain bg-charcoal p-6 text-white">
-              <div className="relative z-10">
-                <h2 className="font-serif text-[1.35rem] font-semibold">Le rubriche</h2>
-                <ul className="mt-4 grid grid-cols-1 gap-2.5 text-sm">
-                  {CATEGORIES.map((c) => (
-                    <li key={c.slug}>
-                      <Link href={`/${c.slug}`} className="flex items-center gap-2.5 text-white/70 hover:text-white">
-                        <span className="h-3 w-1 bg-bordeaux" />
-                        {c.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </aside>
+          <section className="lato appena" aria-labelledby="appena">
+            <Tubo verso="esce" bordo />
+            <h2 id="appena">Appena pubblicati</h2>
+            {appena.map((a) => (
+              <Voce key={a.slug} article={a} forma="breve" testo={false} rubrica={a.category !== CAMPO} />
+            ))}
+          </section>
         </div>
+      )}
+
+      <AdSlot format="leaderboard" />
+
+      <section className="quadro sezione">
+        <div className="corpo">
+          <Tubo />
+          <Attacco>
+            <Link href={`/${CAMPO}`}>Impianti</Link>
+          </Attacco>
+          <div className="circuiti">
+            {circuiti.map((c) => {
+              const [primo, ...altri] = c.articoli.slice(0, 5);
+              return (
+                <div key={c.id} className="circuito">
+                  <h3>{c.nome}</h3>
+                  <Voce article={primo} livello="h4" sizes="(max-width:760px) 112px, 150px" />
+                  {altri.map((a) => (
+                    <Voce key={a.slug} article={a} forma="breve" testo={false} livello="h4" />
+                  ))}
+                  {c.id === "acqua" && (
+                    <p className="rimando">
+                      <Link href="/impianti/acqua-calda-rubinetto-attesa-litri">
+                        Quanti litri scorrono prima che arrivi l’acqua calda? Calcolali in base al tempo di attesa
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="lato">
+          <p className="tutti">
+            <Link href={`/${CAMPO}`}>Tutti i {campo.length} articoli sugli impianti</Link>
+          </p>
+          <div className="di-che-cosa">
+            <p>
+              Gazzetta Edile si occupa degli impianti che scaldano, raffrescano e danno acqua calda alla casa:
+              pompe di calore, caldaie, climatizzatori, radiatori e pavimenti radianti. Spieghiamo come
+              funzionano, quanto costano, quali incentivi si possono usare e cosa chiedere all’installatore.
+            </p>
+            <p>
+              Scriviamo per chi deve scegliere o sostituire un impianto, per gli installatori e per i tecnici
+              che lo progettano. Per un intervento concreto, confronta sempre il preventivo con la scheda
+              tecnica dell’apparecchio proposto.
+            </p>
+          </div>
+          <Elenco slug={ACCANTO} articoli={prendi(getArticlesByCategory(ACCANTO), 6)} />
+        </div>
+      </section>
+
+      {COPPIE.map(([larga, stretta], i) => (
+        <div key={larga}>
+          <div className="quadro sezione">
+            <Larga slug={larga} articoli={prendi(getArticlesByCategory(larga), 9)} />
+            <div className="lato">
+              <Elenco slug={stretta} articoli={prendi(getArticlesByCategory(stretta), 6)} />
+            </div>
+          </div>
+          {i === 0 && <AdSlot format="in-feed" />}
+        </div>
+      ))}
+
+      <div className="terna">
+        {BREVI.map((slug, i) => (
+          <Elenco key={slug} slug={slug} articoli={prendi(getArticlesByCategory(slug), 5)} tubo={i === 0} />
+        ))}
+        <AdSlot format="rectangle" />
       </div>
-    </>
+    </div>
+  );
+}
+
+function Apertura({ article: a }: { article: Article }) {
+  return (
+    <article className="apertura">
+      <h2>
+        <Link href={`/${a.category}/${a.slug}`}>{a.title}</Link>
+      </h2>
+      {haFoto(a) && (
+        <figure>
+          <div className="apertura-foto">
+            <Image src={a.cover.src} alt={a.cover.alt} fill priority sizes="(max-width:760px) 100vw, 640px" />
+          </div>
+          {a.cover.caption && <figcaption>{a.cover.caption}</figcaption>}
+        </figure>
+      )}
+      <p className="apertura-testo">{a.metaDescription}</p>
+      <p className="voce-dati">
+        <Data article={a} />
+        <span>{readingMinutes(a)} min di lettura</span>
+      </p>
+    </article>
+  );
+}
+
+function Tutti({ slug }: { slug: string }) {
+  return (
+    <p className="tutti">
+      <Link href={`/${slug}`} aria-label={`Tutti gli articoli: ${getCategory(slug)?.name}`}>
+        Tutti gli articoli
+      </Link>
+    </p>
+  );
+}
+
+function Larga({ slug, articoli }: { slug: string; articoli: Article[] }) {
+  if (!articoli.length) return null;
+  // Apre il più recente non sponsorizzato; gli altri restano in ordine di data.
+  const primo = articoli.find((a) => !a.sponsor) ?? articoli[0];
+  const altri = articoli.filter((a) => a !== primo);
+  return (
+    <section className="corpo">
+      <Tubo />
+      <Attacco>
+        <Link href={`/${slug}`}>{getCategory(slug)!.name}</Link>
+      </Attacco>
+      <div className="larga">
+        <Voce article={primo} forma={haFoto(primo) ? "colonna" : "grande"} sizes="(max-width:760px) 40vw, 400px" />
+        {altri.map((a) => (
+          <Voce key={a.slug} article={a} testo={false} sizes="96px" />
+        ))}
+      </div>
+      <Tutti slug={slug} />
+    </section>
+  );
+}
+
+function Elenco({ slug, articoli, tubo }: { slug: string; articoli: Article[]; tubo?: boolean }) {
+  if (!articoli.length) return null;
+  return (
+    <section className="elenco">
+      {tubo && <Tubo />}
+      <Attacco>
+        <Link href={`/${slug}`}>{getCategory(slug)!.name}</Link>
+      </Attacco>
+      {articoli.map((a, i) => (
+        <Voce key={a.slug} article={a} forma="breve" testo={i === 0} />
+      ))}
+      <Tutti slug={slug} />
+    </section>
   );
 }
