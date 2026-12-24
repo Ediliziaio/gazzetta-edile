@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
-import { Tubo } from "@/components/Tubo";
 
 export default function NotFound() {
   return (
     <div className="pagina">
       <div className="quadro servizio">
         <div className="corpo">
-          <Tubo bordo />
           <header className="intestazione">
             <p>Errore 404</p>
             <h1>Pagina non trovata</h1>
@@ -20,7 +18,6 @@ export default function NotFound() {
           </p>
         </div>
         <div className="lato">
-          <Tubo verso="esce" bordo />
           <nav aria-label="Rubriche" className="rimandi">
             <p className="rimandi-nome">Rubriche</p>
             <ul>

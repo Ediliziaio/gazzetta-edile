@@ -3,14 +3,12 @@ import { CATEGORIES } from "@/lib/categories";
 import { SITE } from "@/lib/site";
 import { SERVIZIO } from "@/lib/servizio";
 import { CookiePreferencesLink } from "./CookieBanner";
-import { Tubo } from "./Tubo";
 
 export function Footer() {
   return (
     <footer className="piede">
       <div className="pagina piede-griglia">
         <div className="piede-testata">
-          <Tubo bordo />
           <Link href="/" className="marchio">
             Gazzetta Edile
           </Link>

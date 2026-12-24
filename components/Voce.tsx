@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Article } from "@/lib/content";
 import { getCategory } from "@/lib/categories";
-import { dataIt, eNuovo, haFoto } from "@/lib/impaginazione";
+import { dataIt, eNuovo, fotoElenco } from "@/lib/impaginazione";
 
 /** Etichetta dei contenuti a pagamento: la stessa in ogni elenco, sempre sopra il titolo. */
 export function Sponsor({ article }: { article: Article }) {
@@ -21,7 +21,7 @@ export function Data({ article }: { article: Article }) {
 
 /**
  * Un articolo in un elenco.
- * colonna: foto sopra · riga: foto a lato · breve: titolo e data · grande: titolo largo, senza foto
+ * forte: foto grande e titolo largo · colonna: foto sopra · riga: foto a lato · breve: titolo e data
  */
 export function Voce({
   article: a,
@@ -33,19 +33,19 @@ export function Voce({
   livello: H = "h3",
 }: {
   article: Article;
-  forma?: "colonna" | "riga" | "breve" | "grande";
+  forma?: "forte" | "colonna" | "riga" | "breve";
   testo?: boolean;
   rubrica?: boolean;
   foto?: boolean;
   sizes?: string;
   livello?: "h2" | "h3" | "h4";
 }) {
-  const conFoto = foto && forma !== "breve" && forma !== "grande" && haFoto(a);
+  const f = foto && forma !== "breve" ? fotoElenco(a) : undefined;
   return (
-    <article className={`voce voce-${forma}${conFoto ? "" : " senza-foto"}`}>
-      {conFoto && (
+    <article className={`voce voce-${forma}${f ? "" : " senza-foto"}`}>
+      {f && (
         <div className="voce-foto">
-          <Image src={a.cover.src} alt={a.cover.alt} fill sizes={sizes} />
+          <Image src={f.src} alt={f.alt} fill sizes={sizes} />
         </div>
       )}
       <div className="voce-corpo">
@@ -53,7 +53,7 @@ export function Voce({
         <H className="voce-titolo">
           <Link href={`/${a.category}/${a.slug}`}>{a.title}</Link>
         </H>
-        {testo && <p className="voce-testo">{forma === "grande" ? a.abstract : a.metaDescription}</p>}
+        {testo && <p className="voce-testo">{a.metaDescription}</p>}
         <p className="voce-dati">
           <Data article={a} />
           {rubrica && <span>{getCategory(a.category)?.name}</span>}

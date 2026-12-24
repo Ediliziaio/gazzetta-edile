@@ -2,26 +2,62 @@ import type { Block } from "@/lib/content";
 import { renderInline } from "./RichText";
 import { AdSlot } from "./AdSlot";
 
-// Renders the block-based body. An in-content ad is injected once, after the
-// block nearest the middle, in reserved space (no layout shift).
-export function ArticleBody({ blocks }: { blocks: Block[] }) {
-  const adAfter = Math.min(
-    blocks.length - 1,
-    Math.max(2, Math.floor(blocks.length / 2))
-  );
+/**
+ * Il corpo dell'articolo. A metà strada sta il «Leggi anche», più sotto la pubblicità: sempre
+ * prima di un titoletto, così non spezzano un ragionamento.
+ */
+export function ArticleBody({ blocks, leggiAnche }: { blocks: Block[]; leggiAnche?: React.ReactNode }) {
+  const titoletti = blocks.flatMap((b, i) => (b.type === "h2" && i > 0 ? [i] : []));
+  const posto = (quota: number) => titoletti[Math.floor(titoletti.length * quota)] ?? Math.floor(blocks.length * quota);
+  const rimando = posto(0.4);
+  const pubblicita = Math.max(posto(0.72), rimando + 1);
 
   return (
     <div data-editorial-body className="prosa">
       {blocks.map((b, i) => (
         <div key={i}>
-          {renderBlock(b)}
-          {i === adAfter && (
-            <AdSlot format="rectangle" />
-          )}
+          {i === rimando && leggiAnche}
+          {i === pubblicita && <AdSlot format="in-feed" />}
+          {b.type === "p" && blocks[i - 1]?.type === "h2" ? <Attacco text={b.text} /> : renderBlock(b)}
         </div>
       ))}
     </div>
   );
+}
+
+/** Dopo un titoletto la prima frase si stacca, più grande: chi scorre trova il punto di ogni parte. */
+function Attacco({ text }: { text: string }) {
+  const fine = finePrimaFrase(text);
+  if (!fine) return <p>{renderInline(text)}</p>;
+  return (
+    <p>
+      <span className="frase">{renderInline(text.slice(0, fine))}</span> {renderInline(text.slice(fine + 1))}
+    </p>
+  );
+}
+
+/** Dove finisce la prima frase, se è di misura giusta; mai dentro un collegamento o un grassetto. */
+function finePrimaFrase(t: string): number {
+  let quadre = 0;
+  let tonde = 0;
+  let grassetto = false;
+  for (let i = 0; i < Math.min(t.length, 360); i++) {
+    const c = t[i];
+    if (c === "[") quadre++;
+    else if (c === "]") quadre--;
+    else if (c === "(") tonde++;
+    else if (c === ")") tonde--;
+    else if (c === "*" && t[i + 1] === "*") {
+      grassetto = !grassetto;
+      i++;
+    } else if (/[.?!]/.test(c) && t[i + 1] === " " && !quadre && !tonde && !grassetto) {
+      const ultima = t.slice(0, i).split(/[\s(]/).pop() ?? "";
+      if (!/^[A-ZÀ-Ü«“"\[*]/.test(t.slice(i + 2)) || /^(art|artt|n|nn|co|lett|pag|es|ecc|sig|dott|ing|arch|geom|prof|all|cfr|max|min|ca|\d+)$/i.test(ultima)) continue;
+      const visibile = t.slice(0, i).replace(/\]\([^)]*\)/g, "").length;
+      return visibile >= 45 && visibile <= 205 ? i + 1 : 0;
+    }
+  }
+  return 0;
 }
 
 function renderBlock(b: Block) {

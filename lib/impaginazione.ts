@@ -2,6 +2,7 @@
 // Nessuna scelta a mano: un articolo aggiunto in content/articles/index.ts prende posto da solo.
 
 import conTesto from "@/content/copertine-con-testo.json";
+import ritagli from "@/content/ritagli.json";
 import { getAllArticles, getArticlesByCategory, type Article } from "@/lib/content";
 
 /** La rubrica che è il campo della testata. */
@@ -9,9 +10,37 @@ export const CAMPO = "impianti";
 
 const COPERTINE_CON_TESTO = new Set(conTesto.copertine);
 
-/** Foto per gli elenchi: le copertine col titolo stampato dentro restano solo nell'articolo. */
+export interface Foto {
+  src: string;
+  alt: string;
+  caption?: string;
+  /** Ritaglio quasi quadrato ricavato da una copertina col titolo stampato dentro. */
+  ritaglio?: { w: number; h: number };
+}
+
+const RITAGLI = ritagli as Record<string, { src: string; alt: string; w: number; h: number; elenco: boolean }>;
+
+/** La foto da mostrare in pagina: mai una copertina col titolo stampato dentro. */
+export function fotoPagina(a: Article): Foto | undefined {
+  if (!a.cover?.src) return undefined;
+  if (!COPERTINE_CON_TESTO.has(a.cover.src)) return a.cover;
+  const r = RITAGLI[a.cover.src];
+  return r && { src: r.src, alt: r.alt, caption: a.cover.caption, ritaglio: { w: r.w, h: r.h } };
+}
+
+/** La foto per gli elenchi: una stessa immagine rappresenta un articolo solo. */
+export function fotoElenco(a: Article): Foto | undefined {
+  const r = RITAGLI[a.cover?.src];
+  return r && !r.elenco ? undefined : fotoPagina(a);
+}
+
 export function haFoto(a: Article): boolean {
-  return Boolean(a.cover?.src) && !COPERTINE_CON_TESTO.has(a.cover.src);
+  return Boolean(fotoElenco(a));
+}
+
+/** Mette davanti chi ha la foto, senza cambiare l'ordine di data dentro i due gruppi. */
+export function primaLeFoto(articoli: Article[]): Article[] {
+  return [...articoli.filter(haFoto), ...articoli.filter((a) => !haFoto(a))];
 }
 
 /** Apertura: il pezzo più recente sugli impianti, mai uno sponsorizzato. */

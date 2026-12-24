@@ -5,7 +5,7 @@ import { AUTHORS, getAuthor } from "@/lib/authors";
 import { getArticlesByAuthor } from "@/lib/content";
 import { absoluteUrl, SITE } from "@/lib/site";
 import { PageShell } from "@/components/PageShell";
-import { Attacco, Tubo } from "@/components/Tubo";
+import { Capo } from "@/components/Capo";
 import { Voce } from "@/components/Voce";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -82,13 +82,12 @@ export default async function AutorePage({
       </PageShell>
 
       <div className="pagina">
-        <section className="gruppo">
-          <Tubo />
-          <Attacco>
+        <section className="sezione">
+          <Capo>
             Articoli di {author.id === "armando-rossi" ? author.name : author.name.split(" ")[0]}
-          </Attacco>
+          </Capo>
           {articles.length ? (
-            <div className="registro">
+            <div className="coppie">
               {articles.map((a) => (
                 <Voce key={a.slug} article={a} rubrica sizes="(max-width:760px) 40vw, 300px" />
               ))}

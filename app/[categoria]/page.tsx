@@ -6,9 +6,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { AdSlot } from "@/components/AdSlot";
-import { Attacco, Tubo } from "@/components/Tubo";
+import { Capo } from "@/components/Capo";
 import { Data, Sponsor, Voce } from "@/components/Voce";
-import { CAMPO, haFoto, perCircuito } from "@/lib/impaginazione";
+import { CAMPO, fotoElenco, haFoto, perCircuito } from "@/lib/impaginazione";
 
 export const dynamicParams = false;
 
@@ -47,8 +47,6 @@ export default async function CategoryPage({
   const rest = articles.filter((a) => a !== lead);
   const secondi = rest.slice(0, 3);
   const altri = rest.slice(3);
-  // Le tre voci in fila hanno tutte la foto o nessuna: niente colonne con un buco.
-  const conFoto = secondi.every(haFoto);
   // Nella rubrica del campo l'elenco lungo è diviso per circuito, altrove è unico.
   const gruppi =
     cat.slug === CAMPO
@@ -66,26 +64,9 @@ export default async function CategoryPage({
         <p>{cat.description}</p>
       </header>
 
-      <div className="quadro">
-        <div className="corpo">
-          <Tubo bordo />
-          {lead ? (
-            <>
-              <Capofila article={lead} />
-              {secondi.length > 0 && (
-                <div className="terne">
-                  {secondi.map((a) => (
-                    <Voce key={a.slug} article={a} forma="colonna" foto={conFoto} livello="h2" sizes="(max-width:760px) 40vw, 270px" />
-                  ))}
-                </div>
-              )}
-            </>
-          ) : (
-            <p>Presto nuovi articoli in questa rubrica.</p>
-          )}
-        </div>
-        <aside className="lato">
-          <Tubo verso="esce" bordo />
+      <div className="testa-rubrica">
+        {lead ? <Capofila article={lead} /> : <p>Presto nuovi articoli in questa rubrica.</p>}
+        <aside>
           <AdSlot format="rectangle" />
           {gruppi.length > 1 && (
             <nav aria-label="Articoli per circuito" className="rimandi">
@@ -99,7 +80,7 @@ export default async function CategoryPage({
               </ul>
             </nav>
           )}
-          <nav aria-labelledby="altre" className="rimandi">
+          <nav aria-labelledby="altre" className="rimandi rimandi-due">
             <h2 id="altre" className="rimandi-nome">Altre rubriche</h2>
             <ul>
               {CATEGORIES.filter((c) => c.slug !== cat.slug).map((c) => (
@@ -112,37 +93,73 @@ export default async function CategoryPage({
         </aside>
       </div>
 
-      {gruppi.map((g) => (
-        <section key={g.id} id={g.id} className="gruppo">
-          <Tubo />
-          <Attacco>{g.nome}</Attacco>
-          <div className="registro">
-            {g.articoli.map((a) => (
-              <Voce key={a.slug} article={a} sizes="(max-width:760px) 40vw, 300px" />
-            ))}
-          </div>
-        </section>
+      {secondi.length > 0 && (
+        <div className={`terne terne-${secondi.length}`}>
+          {secondi.map((a) => (
+            <Voce key={a.slug} article={a} forma="colonna" livello="h2" sizes="(max-width:760px) 112px, 380px" />
+          ))}
+        </div>
+      )}
+
+      {gruppi.map((g, i) => (
+        <Gruppo key={g.id} {...g} coppie={i % 2 === 1} />
       ))}
     </div>
   );
 }
 
-function Capofila({ article: a }: { article: Article }) {
+/** Un gruppo della rubrica: le voci con la foto, poi le altre, che riempiono la riga o vanno in fondo. */
+function Gruppo({ id, nome, articoli, coppie }: { id: string; nome: string; articoli: Article[]; coppie: boolean }) {
+  const conFoto = articoli.filter(haFoto);
+  const senza = articoli.filter((a) => !haFoto(a));
+  const aCoppie = coppie || conFoto.length < 3;
+  const colonne = aCoppie ? 2 : conFoto.length % 4 === 0 ? 4 : 3;
+  const liberi = (colonne - (conFoto.length % colonne)) % colonne;
+  const inGriglia = [...conFoto, ...senza.slice(0, liberi)];
+  const sotto = senza.slice(liberi);
   return (
-    <article className="capofila">
-      <Sponsor article={a} />
-      <h2>
-        <Link href={`/${a.category}/${a.slug}`}>{a.title}</Link>
-      </h2>
-      {haFoto(a) && (
+    <section id={id} className="sezione">
+      <Capo>{nome}</Capo>
+      {conFoto.length > 0 && (
+        <div className={aCoppie ? "coppie" : `schede schede-${colonne}`}>
+          {inGriglia.map((a) => (
+            <Voce
+              key={a.slug}
+              article={a}
+              forma={aCoppie ? "riga" : "colonna"}
+              sizes="(max-width:760px) 112px, 380px"
+            />
+          ))}
+        </div>
+      )}
+      {(conFoto.length ? sotto : senza).length > 0 && (
+        <div className={`brevi brevi-${(conFoto.length ? sotto : senza).length}`}>
+          {(conFoto.length ? sotto : senza).map((a) => (
+            <Voce key={a.slug} article={a} forma="breve" />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Capofila({ article: a }: { article: Article }) {
+  const f = fotoElenco(a);
+  return (
+    <article className={`capofila${f?.ritaglio ? " capofila-ritaglio" : f ? "" : " capofila-sola"}`}>
+      {f && (
         <figure>
           <div className="apertura-foto">
-            <Image src={a.cover.src} alt={a.cover.alt} fill priority sizes="(max-width:760px) 100vw, 560px" />
+            <Image src={f.src} alt={f.alt} fill priority sizes="(max-width:760px) 100vw, 860px" />
           </div>
-          {a.cover.caption && <figcaption>{a.cover.caption}</figcaption>}
+          {f.caption && <figcaption>{f.caption}</figcaption>}
         </figure>
       )}
       <div>
+        <Sponsor article={a} />
+        <h2>
+          <Link href={`/${a.category}/${a.slug}`}>{a.title}</Link>
+        </h2>
         <p className="capofila-testo">{a.abstract}</p>
         <p className="voce-dati">
           <Data article={a} />

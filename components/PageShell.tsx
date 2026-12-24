@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SERVIZIO } from "@/lib/servizio";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
-import { Tubo } from "./Tubo";
 
 /** Pagina di servizio: testo a sinistra, le altre pagine della testata a destra. */
 export function PageShell({
@@ -21,7 +20,6 @@ export function PageShell({
     <div className="pagina">
       <div className="quadro servizio">
         <div className="corpo">
-          <Tubo bordo />
           <Breadcrumbs items={crumbs ?? [{ name: "Home", href: "/" }, { name: title, href: path }]} />
           <header className="intestazione">
             <h1>{title}</h1>
@@ -30,7 +28,6 @@ export function PageShell({
           <div className="prosa">{children}</div>
         </div>
         <aside className="lato">
-          <Tubo verso="esce" bordo />
           <nav aria-label="Pagine della testata" className="rimandi">
             <p className="rimandi-nome">La testata</p>
             <ul>

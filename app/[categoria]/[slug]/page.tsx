@@ -6,6 +6,8 @@ import {
   getArticle,
   getArticleSlugs,
   getRelated,
+  getAllArticles,
+  getArticlesByCategory,
   buildToc,
   readingMinutes,
 } from "@/lib/content";
@@ -15,10 +17,8 @@ import { SITE, absoluteUrl } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { AnswerBox } from "@/components/AnswerBox";
 import { Indice } from "@/components/Indice";
-import { Data } from "@/components/Voce";
-import { Tubo } from "@/components/Tubo";
-import { haFoto } from "@/lib/impaginazione";
-import { misure } from "@/lib/misure";
+import { Data, Voce } from "@/components/Voce";
+import { fotoPagina, haFoto } from "@/lib/impaginazione";
 import { ArticleBody } from "@/components/ArticleBody";
 import { Faq } from "@/components/Faq";
 import { RelatedArticles } from "@/components/RelatedArticles";
@@ -125,27 +125,19 @@ export default async function ArticlePage({
     keywords: [a.keywordPrimary, ...a.keywordsSecondary].join(", "),
   };
 
-  // Le copertine col titolo dentro stanno nella colonna del testo, le foto a tutta larghezza.
-  const larga = haFoto(a);
-  const foto = (
-    <figure className="articolo-foto">
-      <Image
-        src={a.cover.src}
-        alt={a.cover.alt}
-        {...misure(a.cover.src)}
-        priority
-        sizes={larga ? "(max-width:960px) 100vw, 880px" : "(max-width:960px) 100vw, 660px"}
-      />
-      {a.cover.caption && <figcaption>{a.cover.caption}</figcaption>}
-    </figure>
-  );
+  const f = fotoPagina(a);
+  const apre = f?.ritaglio ? "apre-ritaglio" : f ? "apre-larga" : "apre-sola";
+
+  // Rimandi: a metà articolo un pezzo della stessa rubrica, di lato gli ultimi usciti.
+  const altri = getAllArticles().filter((x) => x !== a && !x.sponsor && haFoto(x) && !related.includes(x));
+  const vicini = getArticlesByCategory(a.category).filter((x) => altri.includes(x));
+  const leggi = vicini[0] ?? altri[0];
+  const ultimi = altri.filter((x) => x !== leggi).slice(0, 4);
 
   return (
     <div className="pagina">
       <JsonLd data={articleSchema} />
-      <article className="quadro articolo">
-        <div className="corpo">
-          <Tubo bordo />
+      <article className="articolo">
           <Breadcrumbs
             items={[
               { name: "Home", href: "/" },
@@ -190,17 +182,34 @@ export default async function ArticlePage({
             </div>
           </header>
 
-          {larga && foto}
+          <div className={`apre ${apre}`}>
+            {f && (
+              <figure>
+                <div className="apre-foto">
+                  <Image src={f.src} alt={f.alt} fill priority sizes="(max-width:960px) 100vw, 800px" />
+                </div>
+                {f.caption && <figcaption>{f.caption}</figcaption>}
+              </figure>
+            )}
+            <AnswerBox text={a.abstract} />
+          </div>
+
           <div className="lettura">
-            <div className="lettura-inizio">
-              {!larga && foto}
-              <AnswerBox text={a.abstract} />
-            </div>
             <div className="lettura-indice">
               <Indice items={toc} />
             </div>
             <div className="lettura-testo">
-              <ArticleBody blocks={a.body} />
+              <ArticleBody
+                blocks={a.body}
+                leggiAnche={
+                  leggi && (
+                    <aside className="leggi" aria-label="Leggi anche">
+                      <p className="leggi-nome">Leggi anche</p>
+                      <Voce article={leggi} sizes="(max-width:760px) 100vw, 260px" />
+                    </aside>
+                  )
+                }
+              />
               <ShareButtons path={path} title={a.title} />
 
               {/* Box autore — E-E-A-T */}
@@ -219,18 +228,19 @@ export default async function ArticlePage({
 
               <Faq items={a.faq} />
             </div>
+            <aside className="lettura-lato">
+              <AdSlot format="skyscraper" />
+              <p className="avvertenza">{SITE.name} — contenuti informativi. Verifica sempre normative e incentivi vigenti.</p>
+              <div className="ultimi">
+                <p className="ultimi-nome">Ultimi articoli</p>
+                {ultimi.map((x) => (
+                  <Voce key={x.slug} article={x} testo={false} sizes="96px" />
+                ))}
+              </div>
+            </aside>
           </div>
-        </div>
-
-        <aside className="lato lato-segue">
-          <Tubo verso="esce" bordo />
-          <div>
-            <AdSlot format="skyscraper" />
-            <p>{SITE.name} — contenuti informativi. Verifica sempre normative e incentivi vigenti.</p>
-          </div>
-        </aside>
       </article>
-      <RelatedArticles articles={related} />
+      <RelatedArticles articles={related} riserva={[...vicini, ...altri].filter((x) => x !== leggi)} />
     </div>
   );
 }
