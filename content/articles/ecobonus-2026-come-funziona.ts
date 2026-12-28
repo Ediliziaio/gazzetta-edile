@@ -18,7 +18,7 @@ export const ecobonus2026: Article = {
   ],
   author: "redazione",
   publishedAt: "2026-07-25",
-  updatedAt: "2026-12-07",
+  updatedAt: "2026-12-28",
   cover: {
     src: "/covers/ecobonus-2026-come-funziona.png",
     alt: "Documenti Ecobonus e progetto di efficientamento energetico",
@@ -41,7 +41,7 @@ export const ecobonus2026: Article = {
     },
     {
       q: "Serve la comunicazione all'ENEA?",
-      a: "Sì: per l'Ecobonus i dati dell'intervento vanno trasmessi all'ENEA entro 90 giorni dalla fine dei lavori, attraverso il portale dedicato. Di solito se ne occupa il tecnico o l'installatore, ma la responsabilità resta di chi detrae.",
+      a: "Sì: il termine ordinario è di 90 giorni dalla fine dei lavori. Dal 1° gennaio 2027, in attesa dell'aggiornamento annunciato da ENEA il 22 dicembre 2026, l'invio è disponibile soltanto per interventi conclusi nel 2026 con tutte le spese sostenute entro il 31 dicembre 2026. Chi ha chiuso i lavori nel 2026 ma sostiene anche spese nel 2027, o li conclude nel 2027, deve attendere l'aggiornamento del portale. L'avviso non stabilisce un nuovo termine: controlla la bacheca ENEA e concorda con il tecnico gli adempimenti applicabili.",
     },
     {
       q: "Meglio Ecobonus o Conto Termico per la pompa di calore?",
@@ -52,6 +52,10 @@ export const ecobonus2026: Article = {
     {
       type: "p",
       text: "Chi cambia l'impianto di riscaldamento nel 2026 ha due strade: la detrazione fiscale (l'**Ecobonus**, o il bonus ristrutturazioni) e il contributo diretto del **Conto Termico**. Questa guida guarda l'Ecobonus dal lato dell'impianto: cosa si detrae, cosa non si detrae più dal 2025, quali documenti servono e quando conviene l'altra strada. Le aliquote sono quelle delle spese sostenute nel 2026; per i lavori pagati dal 2027 vanno ricontrollate sulla nuova legge di bilancio.",
+    },
+    {
+      type: "p",
+      text: "**Aggiornamento del 28 dicembre 2026 (generato con IA).** L'[avviso ENEA del 22 dicembre](https://www.efficienzaenergetica.enea.it/vi-segnaliamo/avviso-per-il-portale-ecobonus-e-bonus-casa-2026-e-2027.html) riguarda l'invio delle schede Ecobonus e Bonus Casa al passaggio d'anno. Dal 1° gennaio 2027, fino a nuove comunicazioni, il portale accetta solo interventi terminati nel 2026 con tutte le spese sostenute entro il 31 dicembre 2026. Se i lavori sono finiti nel 2026 ma parte delle spese sarà sostenuta nel 2027, oppure se terminano nel 2027, occorre attendere l'aggiornamento del portale. L'avviso riguarda la disponibilità dell'invio: non modifica da solo le aliquote della detrazione, non indica una data di riapertura né introduce un nuovo termine di 90 giorni. Non anticipare un pagamento per il solo motivo dell'avviso: verifica il tuo caso con il tecnico e il consulente fiscale.",
     },
     {
       type: "h2",
@@ -105,7 +109,7 @@ export const ecobonus2026: Article = {
         "Fatti scrivere sul preventivo il modello esatto del generatore e il suo rendimento: servono per verificare i requisiti.",
         "Paga con bonifico parlante per il risparmio energetico, con codice fiscale di chi detrae e partita IVA dell'impresa.",
         "Conserva la scheda tecnica del generatore e la dichiarazione di conformità dell'impianto rilasciata dall'installatore.",
-        "Trasmetti i dati all'ENEA entro 90 giorni dalla fine dei lavori (di solito lo fa il tecnico o l'installatore).",
+        "Trasmetti la scheda all'ENEA nel termine ordinario di 90 giorni dalla fine dei lavori, sul portale dell'anno in cui terminano. Per il passaggio 2026–2027 controlla l'avviso riportato in apertura e la [bacheca ENEA](https://www.efficienzaenergetica.enea.it/detrazioni-fiscali.html) prima dell'invio. Conserva la documentazione e la ricevuta della trasmissione effettuata; in caso di attesa del portale, verifica con il tecnico come procedere.",
         "Aggiorna il libretto d'impianto e conserva tutto per gli eventuali controlli.",
         "Inserisci la spesa nella dichiarazione dei redditi dell'anno in cui hai pagato e recupera la detrazione in dieci rate.",
       ],
@@ -121,7 +125,7 @@ export const ecobonus2026: Article = {
         "**Caldaia a gas detratta come nel 2024**: dal 2025 non è più ammessa, anche se il preventivo dice il contrario.",
         "**Pompa di calore in aggiunta, non in sostituzione**: se il vecchio impianto resta com'era, il requisito della sostituzione manca.",
         "**Bonifico ordinario invece di quello parlante**: senza la causale corretta la detrazione si perde.",
-        "**ENEA oltre i 90 giorni**: è uno degli errori più frequenti, e il più facile da evitare.",
+        "**Comunicazione ENEA tardiva o mancante**: non trascurare il termine ordinario. La temporanea indisponibilità del portale per le casistiche indicate dall'avviso del 22 dicembre non è di per sé prova della perdita della detrazione, né una proroga generalizzata. Se l'invio è in ritardo, verifica con il consulente fiscale il regime e gli eventuali rimedi applicabili.",
         "**Doppio incentivo**: Ecobonus e Conto Termico non si sommano sullo stesso intervento.",
       ],
     },
