@@ -18,7 +18,7 @@ export const caldaiaVsPompaCalore: Article = {
   ],
   author: "redazione",
   publishedAt: "2026-07-25",
-  updatedAt: "2026-12-07",
+  updatedAt: "2026-12-25",
   cover: {
     src: "/covers/caldaia-o-pompa-di-calore.png",
     alt: "Caldaia a condensazione e unità pompa di calore a confronto",
@@ -52,6 +52,19 @@ export const caldaiaVsPompaCalore: Article = {
     {
       type: "p",
       text: "Quando si rifà l'impianto di riscaldamento, la domanda ricorrente è una sola: **caldaia o pompa di calore**? Le due tecnologie partono da principi opposti — una brucia gas, l'altra sposta calore usando elettricità — e la convenienza dipende molto dallo stato dell'edificio. In questa guida mettiamo a confronto **caldaia a condensazione** e **pompa di calore** su costi, resa, consumi e casa ideale, senza formule magiche: la scelta giusta cambia da immobile a immobile.",
+    },
+    {
+      type: "h2",
+      id: "confronto-due-offerte",
+      text: "Come confrontare due offerte a parità di lavori",
+    },
+    {
+      type: "p",
+      text: "Immagina che il preventivo per la caldaia sia di 4.200 euro e quello per la pompa di calore di 9.500 euro. Il primo comprende lo smontaggio, il secondo lo quota a parte per 450 euro. Aggiungendo quella voce la differenza sale da 5.300 a 5.750 euro. Sono importi di esempio, non prezzi di mercato.",
+    },
+    {
+      type: "p",
+      text: "Se il risparmio annuo stimato per la stessa casa fosse di 500 euro, servirebbero 11 anni e mezzo per recuperare la differenza. Con 250 euro ne servirebbero 23. Il calcolo semplice esclude variazioni di tariffa, interessi e incentivi. Chiedi a chi ha preparato le stime di indicare i consumi di partenza e di includere in entrambe le alternative gli stessi servizi, per esempio anche l’acqua calda.",
     },
     {
       type: "h2",
