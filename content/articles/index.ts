@@ -1,3 +1,4 @@
+import { miscelatoreDocciaPressione } from "./miscelatore-termostatico-doccia-pressione-portata";
 import { scaldacquaValvolaGocce } from "./scaldacqua-valvola-sicurezza-gocciola";
 import { valvolaTendaRemota } from "./valvola-termostatica-tenda-sensore-comando-distanza";
 import { pompaCaloreBalcone } from "./pompa-calore-balcone-spazio-manutenzione";
@@ -63,6 +64,7 @@ import { sicurezzaCantiere } from "./sicurezza-cantiere-psc-pos";
 import { unitaEsternaPompaCalore } from "./unita-esterna-pompa-calore-rumore-posizione";
 
 export const articles: Article[] = [
+  miscelatoreDocciaPressione,
   scaldacquaValvolaGocce,
   valvolaTendaRemota,
   pompaCaloreBalcone,
